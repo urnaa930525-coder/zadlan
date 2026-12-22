@@ -1,0 +1,179 @@
+// Ярианаас текст болон хадмал. Нэг бичлэгийг нэг л удаа таниулна.
+const MAX_MIN = 15, MAX_FILE = 300e6, MAX_SEND = 20e6;
+const PAGES = {
+  "#text-bolgoh": { title: "Ярианаас текст", lead: "Бичлэгээ оруулбал ярьсан үгийг нь текст болгож өгнө.", go: "Текст болгох" },
+  "#hadmal": { title: "Хадмал", lead: "Видеогоо оруулбал цагтай нь таарсан монгол хадмалын SRT файл гаргана. CapCut, Premiere, YouTube дээр оруулж болно.", go: "Хадмал гаргах" },
+};
+let page = null, file = null, heard = null, cues = [], edited = false, working = false;
+
+function route() {
+  page = PAGES[location.hash] || null;
+  $("#speakPage").hidden = Boolean(page);
+  $("#filePage").hidden = !page;
+  for (const a of document.querySelectorAll(".tabs a")) {
+    if (a.hash === (page ? location.hash : "#yaria")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (!page) { $("#video").pause(); refresh(); return; }
+  playing?.pause();
+  $("#fileTitle").textContent = page.title;
+  $("#fileLead").textContent = page.lead;
+  show();
+}
+function show() {
+  const sub = location.hash === "#hadmal";
+  if (!working) $("#listenBtn").textContent = page?.go || "";
+  $("#listenBtn").hidden = Boolean(heard);
+  $("#listenBtn").disabled = !file || working;
+  $("#file").disabled = working;
+  $("#textOut").hidden = !heard || sub;
+  $("#subOut").hidden = !heard || !sub;
+  if (!sub) $("#video").pause();
+  if (sub) sizeCues();
+}
+
+function choose(f) {
+  if (!f || working) return;
+  if (f.size > MAX_FILE) return say("Файл 300 MB-аас том байна. Богиносгоод дахин оруулна уу.", true, "#fmsg");
+  file = f; heard = null; cues = []; edited = false;
+  $("#fileName").textContent = f.name;
+  $("#drop span").textContent = "Өөр бичлэг оруулах бол энд дарна.";
+  if ($("#video").src) URL.revokeObjectURL($("#video").src);
+  $("#video").src = URL.createObjectURL(f);
+  $("#video").classList.toggle("sound", f.type.startsWith("audio/"));
+  $("#caption").textContent = "";
+  say("", false, "#fmsg");
+  show();
+}
+$("#file").addEventListener("change", (e) => { choose(e.target.files[0]); e.target.value = ""; });
+for (const type of ["dragover", "dragleave", "drop"]) {
+  $("#drop").addEventListener(type, (e) => {
+    e.preventDefault();
+    $("#drop").classList.toggle("over", type === "dragover");
+    if (type === "drop") choose(e.dataTransfer.files[0]);
+  });
+}
+
+// Видеог бүтнээр нь илгээхгүй: дууг нь салгаж, жижиг MP3 болгоно.
+async function soundOf(f, progress) {
+  let sound;
+  try {
+    sound = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await f.arrayBuffer());
+  } catch {
+    if (f.size <= MAX_SEND && /^(audio|video)\//.test(f.type)) return f;
+    throw new Error("Энэ файлын дууг уншиж чадсангүй. MP4 эсвэл MP3 болгоод дахин оруулна уу.");
+  }
+  if (sound.duration > MAX_MIN * 60 + 1) throw new Error(`Бичлэг ${MAX_MIN} минутаас урт байна. Хэсэгчилж оруулна уу.`);
+  const tracks = Array.from({ length: sound.numberOfChannels }, (_, i) => sound.getChannelData(i));
+  const enc = new lamejs.Mp3Encoder(1, 16000, 48), parts = [], size = 16000 * 5;
+  for (let at = 0; at < sound.length; at += size) {
+    const pcm = new Int16Array(Math.min(size, sound.length - at));
+    for (let i = 0; i < pcm.length; i++) {
+      let v = 0;
+      for (const t of tracks) v += t[at + i];
+      pcm[i] = Math.max(-1, Math.min(1, v / tracks.length)) * 32767;
+    }
+    // lamejs нэг дуудлагад нэг фрэймээс ихийг авахдаа найдваргүй
+    for (let i = 0; i < pcm.length; i += 576) {
+      const out = enc.encodeBuffer(pcm.subarray(i, i + 576));
+      if (out.length) parts.push(new Uint8Array(out));
+    }
+    progress(Math.round((at / sound.length) * 100));
+    await new Promise((r) => setTimeout(r));
+  }
+  const end = enc.flush();
+  if (end.length) parts.push(new Uint8Array(end));
+  return new Blob(parts, { type: "audio/mpeg" });
+}
+
+$("#listenBtn").addEventListener("click", async () => {
+  if (!file || working) return;
+  const btn = $("#listenBtn");
+  working = true;
+  show();
+  await busy(btn, "Дууг салгаж байна…", async () => {
+    const blob = await soundOf(file, (n) => { btn.textContent = `Дууг салгаж байна… ${n}%`; });
+    btn.textContent = "Сонсож байна…";
+    heard = await (await api("transcribe", blob)).json();
+    $("#heard").value = heard.text;
+    cut();
+    say("Бэлэн. Нэр, тоо, гадаад үгийг заавал шалгаарай.", false, "#fmsg");
+  }, "#fmsg");
+  working = false;
+  show();
+});
+
+// Үгсийг өгүүлбэр, завсарлага, уртаар нь хадмал болгож хуваана.
+function split(words, max) {
+  const list = [];
+  let now = null;
+  for (const w of words) {
+    if (now && (now.text.length + 1 + w.text.length > max || w.start - now.end > 0.7 || w.end - now.start > 6 || /[.!?…]$/.test(now.text))) now = null;
+    if (now) { now.text += ` ${w.text}`; now.end = w.end; } else list.push(now = { ...w });
+  }
+  list.forEach((c, i) => {
+    const next = list[i + 1]?.start ?? Infinity;
+    c.end = Math.min(Math.max(c.end + 0.15, c.start + 0.9), Math.max(next, c.start + 0.05));
+  });
+  return list;
+}
+const clock = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+function srtTime(s) {
+  const ms = Math.round(s * 1000), p = (n, l = 2) => String(n).padStart(l, "0");
+  return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`;
+}
+function sizeCues() {
+  for (const t of document.querySelectorAll("#cues textarea")) { t.style.height = "auto"; t.style.height = `${t.scrollHeight + 2}px`; }
+}
+function cut() {
+  cues = split(heard.words, Number(picked("cue")));
+  edited = false;
+  $("#cues").replaceChildren(...cues.map((c, i) => {
+    const li = document.createElement("li");
+    const at = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: clock(c.start) });
+    at.setAttribute("aria-label", `${clock(c.start)}-аас тоглуулах`);
+    at.addEventListener("click", () => { $("#video").currentTime = c.start + 0.01; $("#video").play().catch(() => {}); });
+    const box = Object.assign(document.createElement("textarea"), { rows: 1, value: c.text });
+    box.setAttribute("aria-label", `${i + 1}-р хадмал`);
+    box.addEventListener("input", () => { c.text = box.value; edited = true; box.style.height = "auto"; box.style.height = `${box.scrollHeight + 2}px`; caption(); });
+    li.append(at, box);
+    return li;
+  }));
+}
+let size = picked("cue");
+document.querySelectorAll('input[name="cue"]').forEach((r) => r.addEventListener("change", () => {
+  if (edited && !confirm("Дахин хуваавал таны засвар арилна. Үргэлжлүүлэх үү?")) {
+    document.querySelector(`input[name="cue"][value="${size}"]`).checked = true;
+    return;
+  }
+  size = r.value;
+  cut();
+  sizeCues();
+}));
+
+function caption() {
+  const t = $("#video").currentTime, i = cues.findIndex((c) => t >= c.start && t < c.end);
+  $("#caption").textContent = i < 0 ? "" : cues[i].text.trim();
+  [...$("#cues").children].forEach((li, n) => li.classList.toggle("on", n === i));
+}
+$("#video").addEventListener("timeupdate", caption);
+$("#video").addEventListener("seeked", caption);
+
+function save(content, ext, type) {
+  const url = URL.createObjectURL(new Blob([content], { type: `${type};charset=utf-8` }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `${file.name.replace(/\.[^.]+$/, "")}.${ext}` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+$("#srtBtn").addEventListener("click", () => {
+  const list = cues.filter((c) => c.text.trim());
+  if (!list.length) return say("Хадмал хоосон байна.", true, "#fmsg");
+  save(list.map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.text.trim().replace(/\n+/g, "\n")}\n`).join("\n"), "srt", "application/x-subrip");
+});
+$("#txtBtn").addEventListener("click", () => save($("#heard").value, "txt", "text/plain"));
+$("#copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#heard").value); say("Хуулагдлаа.", false, "#fmsg"); }
+  catch { $("#heard").select(); say("Текстийг сонголоо. Ctrl+C дарж хуулна уу.", false, "#fmsg"); }
+});
+
+addEventListener("hashchange", route);
+route();

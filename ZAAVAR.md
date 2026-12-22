@@ -14,6 +14,7 @@
 2. GitHub дээр **Private** repository үүсгээд `zarlan` хавтас доторх бүх файлыг чирж оруулна.
 3. Render дээр New, Blueprint сонгоод repository-гоо холбоно.
 4. Асуухад `ELEVENLABS_API_KEY` (дуу), `GEMINI_API_KEY` (зохиол), `ACCESS_CODE` гурван утгаа оруулна. `ACCESS_CODE` бол өөрөө зохиосон урт код.
+   ElevenLabs түлхүүрт Text to Speech, Speech to Text = Access, Voices = Read эрх өгнө.
 5. Сайт нээгдмэгц Студи хуудасны "Хандах код" дээр тэр кодоо оруулна.
 
 Netlify дээр ч ажиллана (`netlify.toml` бэлэн).

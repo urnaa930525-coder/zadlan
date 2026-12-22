@@ -60,9 +60,9 @@ try {
   if (draft) { setMode(draft.mode); text.value = draft.text; refresh(); }
 } catch { /* хадгалалт хаалттай */ }
 
-function say(message, bad = false) {
-  $("#msg").textContent = message;
-  $("#msg").classList.toggle("bad", bad);
+function say(message, bad = false, out = "#msg") {
+  $(out).textContent = message;
+  $(out).classList.toggle("bad", bad);
 }
 
 async function api(route, body) {
@@ -70,8 +70,8 @@ async function api(route, body) {
   try {
     res = await fetch(`/api/${route}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-access-code": encodeURIComponent(store.get()) },
-      body: JSON.stringify(body),
+      headers: { "Content-Type": body instanceof Blob ? body.type : "application/json", "x-access-code": encodeURIComponent(store.get()) },
+      body: body instanceof Blob ? body : JSON.stringify(body),
     });
   } catch {
     throw new Error("Сервертэй холбогдож чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.");
@@ -82,12 +82,12 @@ async function api(route, body) {
   throw new Error(err.error || `Алдаа гарлаа (${res.status}). Дахин оролдоно уу.`);
 }
 
-async function busy(btn, label, job) {
+async function busy(btn, label, job, out) {
   const old = btn.textContent;
   btn.disabled = true;
   btn.textContent = label;
-  say("");
-  try { await job(); } catch (e) { say(e.message, true); } finally { btn.disabled = false; btn.textContent = old; }
+  say("", false, out);
+  try { await job(); } catch (e) { say(e.message, true, out); } finally { btn.disabled = false; btn.textContent = old; }
 }
 
 $("#briefForm").addEventListener("submit", (e) => {

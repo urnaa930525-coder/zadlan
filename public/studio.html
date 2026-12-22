@@ -14,7 +14,13 @@
   <button id="codeBtn" class="link" type="button">Хандах код</button>
 </header>
 
-<main>
+<nav class="tabs" aria-label="Үйлчилгээ">
+  <a href="#yaria">Текстээс яриа</a>
+  <a href="#text-bolgoh">Ярианаас текст</a>
+  <a href="#hadmal">Хадмал</a>
+</nav>
+
+<main id="speakPage">
   <section class="brief" aria-labelledby="h-brief">
     <h2 id="h-brief">Юу зарлах вэ?</h2>
     <form id="briefForm">
@@ -79,7 +85,41 @@
   </section>
 </main>
 
-<footer>Дуу хоолойг хиймэл оюун үүсгэдэг. Нийтлэхээсээ өмнө заавал сонсож шалгаарай.</footer>
+<main id="filePage" class="filepage" hidden>
+  <div>
+    <h1 id="fileTitle"></h1>
+    <p class="hint" id="fileLead"></p>
+  </div>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="audio/*,video/*">
+    <strong id="fileName">Бичлэгээ сонгох</strong>
+    <span>эсвэл энд чирж тавина. Видео, аудио, 15 минут хүртэл.</span>
+  </label>
+  <button class="btn main big" id="listenBtn" type="button" disabled></button>
+  <p id="fmsg" role="status" aria-live="polite"></p>
+
+  <section id="textOut" hidden>
+    <label for="heard"><h2>Текст</h2></label>
+    <textarea id="heard" rows="12" spellcheck="false"></textarea>
+    <div class="row"><button class="btn main" id="copyBtn" type="button">Хуулах</button><button class="btn ghost" id="txtBtn" type="button">TXT татах</button></div>
+  </section>
+
+  <section id="subOut" hidden>
+    <div class="player"><video id="video" controls playsinline></video><p id="caption" aria-hidden="true"></p></div>
+    <div class="cues">
+      <fieldset class="seg">
+        <legend>Нэг хадмалын урт</legend>
+        <label><input type="radio" name="cue" value="24" checked><span>Богино, Reels</span></label>
+        <label><input type="radio" name="cue" value="42"><span>Урт, YouTube</span></label>
+      </fieldset>
+      <ol id="cues"></ol>
+      <p class="hint">Үгийг нь шууд засна. Цаг дээр дарвал тэр хэсгээс тоглоно. Хоосон үлдээвэл файлд орохгүй.</p>
+      <button class="btn main big" id="srtBtn" type="button">SRT татах</button>
+    </div>
+  </section>
+</main>
+
+<footer>Дуу хоолой, текстийг хиймэл оюун гаргадаг. Нийтлэхээсээ өмнө заавал шалгаарай.</footer>
 
 <dialog id="codeDlg">
   <form method="dialog" id="codeForm">
@@ -95,5 +135,6 @@
 
 <script src="/lame.js"></script>
 <script src="/app.js"></script>
+<script src="/listen.js"></script>
 </body>
 </html>

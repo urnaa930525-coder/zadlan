@@ -31,6 +31,12 @@ h1 { font-family: "Pacifico", cursive; font-weight: 400; font-size: clamp(62px, 
 .btn.line:hover { background: #fff; color: var(--wine); }
 
 main section { padding: clamp(56px, 9vw, 120px) clamp(16px, 4vw, 56px) 0; scroll-margin-top: 0; }
+.jobs { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.jobs a { display: block; height: 100%; padding: 30px 28px 34px; background: var(--blush); text-decoration: none; }
+.jobs a:hover { background: var(--wine); color: #fff; }
+.jobs h3 { font: 400 clamp(25px, 2.4vw, 34px)/1.5 "Pacifico", cursive; color: var(--wine); }
+.jobs a:hover h3 { color: inherit; }
+.jobs p { margin-top: 4px; }
 .ads { margin-top: 36px; }
 .ads li { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 16px 40px; align-items: center; padding: 30px 0; border-top: 1px solid var(--line); }
 .ads li:last-child { border-bottom: 1px solid var(--line); }
@@ -56,6 +62,7 @@ footer { padding: 28px clamp(16px, 4vw, 56px); color: var(--soft); font-size: 15
 @media (min-width: 761px) { .lead { justify-self: start; width: 66%; } }
 @media (max-width: 1000px) { .names { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
+  .jobs { grid-template-columns: minmax(0, 1fr); }
   .names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   nav { gap: 14px; }
   nav a[href^="#"] { display: none; }
