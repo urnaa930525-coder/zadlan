@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студи | Зарлан</title>
+<meta name="description" content="Бүтээгдэхүүнээ бичээд рекламын зохиол, монгол хоолойтой MP3 аваарай.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Зарлан</a>
+  <p>Студи</p>
+  <button id="codeBtn" class="link" type="button">Хандах код</button>
+</header>
+
+<main>
+  <section class="brief" aria-labelledby="h-brief">
+    <h2 id="h-brief">Юу зарлах вэ?</h2>
+    <form id="briefForm">
+      <label>Бүтээгдэхүүн, үйлчилгээ
+        <input name="product" maxlength="120" placeholder="Жишээ: булангийн буйдан" required>
+      </label>
+      <label>Санал, давуу тал
+        <textarea name="offer" rows="3" maxlength="300" placeholder="Жишээ: 20% хямдралтай, үнэгүй хүргэлттэй"></textarea>
+      </label>
+      <label>Утас, хаяг
+        <input name="contact" maxlength="120" placeholder="Жишээ: 7700-0000 руу залга">
+      </label>
+      <fieldset class="seg">
+        <legend>Урт</legend>
+        <label><input type="radio" name="seconds" value="10"><span>10 сек</span></label>
+        <label><input type="radio" name="seconds" value="20" checked><span>20 сек</span></label>
+        <label><input type="radio" name="seconds" value="30"><span>30 сек</span></label>
+      </fieldset>
+      <button class="btn ghost" id="writeBtn">Зохиол бичүүлэх</button>
+      <p class="hint">Бэлэн тексттэй бол шууд самбар дээр бичээрэй.</p>
+    </form>
+  </section>
+
+  <section class="stage" aria-label="Студи">
+    <div class="board">
+      <div class="board-top">
+        <div class="seg on-board" role="radiogroup" aria-label="Уншлагын төрөл">
+          <label><input type="radio" name="mode" value="single" checked><span>Нэг хүн</span></label>
+          <label><input type="radio" name="mode" value="dialogue"><span>Хоёр хүн</span></label>
+        </div>
+        <button class="link" id="normBtn" type="button">Тоо, товчлолыг үгээр болгох</button>
+      </div>
+      <label class="sr" for="text">Уншуулах текст</label>
+      <textarea id="text" spellcheck="false">Шинэ жил дөхлөө! Бүх буйдан хорин хувь хямдарлаа. Өнөөдөр ирж суугаад үзээрэй.</textarea>
+      <p class="meta"><span id="count"></span><span id="modeHint" hidden>Мөр бүрийг 1: эсвэл 2: гэж эхлүүлнэ</span></p>
+    </div>
+
+    <div class="controls">
+      <div>
+        <h3 id="v1title">Хоолой</h3>
+        <div class="voices" id="voices" role="radiogroup" aria-labelledby="v1title"></div>
+      </div>
+      <div id="second" hidden>
+        <h3 id="v2title">2-р хүний хоолой</h3>
+        <div class="voices" id="voices2" role="radiogroup" aria-labelledby="v2title"></div>
+      </div>
+      <div>
+        <h3 id="stitle">Өнгө аяс</h3>
+        <div class="chips" id="styles" role="radiogroup" aria-labelledby="stitle"></div>
+      </div>
+    </div>
+
+    <button class="btn main" id="speakBtn" type="button">Уншуулах</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="h-takes" id="takesWrap" hidden>
+      <h2 id="h-takes">Бэлэн болсон</h2>
+      <p class="hint">Хуудсаа хаавал арилна. Хэрэгтэйгээ татаж аваарай.</p>
+      <ol id="takes"></ol>
+    </section>
+  </section>
+</main>
+
+<footer>Дуу хоолойг хиймэл оюун үүсгэдэг. Нийтлэхээсээ өмнө заавал сонсож шалгаарай.</footer>
+
+<dialog id="codeDlg">
+  <form method="dialog" id="codeForm">
+    <h2>Хандах код</h2>
+    <p>Энэ студи одоогоор хаалттай туршилтад байна. Кодоо оруулна уу.</p>
+    <label>Код <input id="codeInput" type="password" autocomplete="off"></label>
+    <div class="row">
+      <button class="btn main" value="ok">Хадгалах</button>
+      <button class="link" value="cancel" formnovalidate>Болих</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/lame.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
