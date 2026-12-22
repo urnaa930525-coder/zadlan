@@ -90,3 +90,6 @@ dialog form { display: grid; gap: 14px; }
   .take .info { grid-column: 1 / -1; }
   .take .btn { grid-column: 1 / -1; }
 }
+.vhead { display: flex; justify-content: space-between; align-items: baseline; }
+#voiceNote:empty { display: none; }
+#voiceNote { margin-bottom: 8px; }

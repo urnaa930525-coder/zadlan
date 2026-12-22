@@ -1,12 +1,7 @@
 const MAX = 600;
-const VOICES = [
-  ["FEMALE1v2", "Сарнай", "эмэгтэй", "Sulafat"], ["FEMALE2v2", "Анужин", "эмэгтэй", "Laomedeia"],
-  ["FEMALE3v2", "Номин", "эмэгтэй", "Leda"], ["FEMALE4v2", "Солонго", "эмэгтэй", "Kore"],
-  ["FEMALE5v2", "Уянга", "эмэгтэй", "Achernar"], ["MALE1v2", "Тэмүүлэн", "эрэгтэй", "Puck"],
-  ["MALE2v2", "Бат", "эрэгтэй", "Charon"], ["MALE3v2", "Билгүүн", "эрэгтэй", "Achird"],
-  ["MALE4v2", "Эрдэнэ", "эрэгтэй", "Algieba"],
-];
-const SPEEDS = [["0.85", "Тайван"], ["1", "Хэвийн"], ["1.15", "Хурдан"]];
+let VOICES = [];
+const FACES = { female: ["Sulafat", "Achernar", "Leda", "Laomedeia", "Kore"], male: ["Puck", "Achird", "Charon", "Algieba"] };
+const TONES = [["natural", "Байгалийн"], ["warm", "Дулаан"], ["excited", "Эрч хүчтэй"], ["calm", "Тайван"], ["playful", "Хөгжилтэй"], ["whisper", "Шивнэсэн"]];
 const SAMPLE_DIALOGUE = "1: Чи энэ буйданг хаанаас авсан юм бэ?\n2: Нууц шүү. Хагас үнээр нь авчихсан.\n1: Юу? Надад яагаад хэлээгүй юм бэ!";
 
 const $ = (s) => document.querySelector(s);
@@ -22,15 +17,13 @@ function options(box, name, items, selected) {
     const input = Object.assign(document.createElement("input"), { type: "radio", name, value, checked: value === selected });
     const span = document.createElement("span");
     span.textContent = label;
-    if (note) span.prepend(Object.assign(document.createElement("img"), { src: `/faces/${face}.jpg`, alt: "", loading: "lazy" }));
+    if (face) span.prepend(Object.assign(document.createElement("img"), { src: `/faces/${face}.jpg`, alt: "", loading: "lazy" }));
     if (note) span.append(Object.assign(document.createElement("small"), { textContent: note }));
     el.append(input, span);
     box.append(el);
   }
 }
-options($("#voices"), "voice", VOICES, "FEMALE3v2");
-options($("#voices2"), "voice2", VOICES, "MALE1v2");
-options($("#styles"), "speed", SPEEDS, "1");
+options($("#styles"), "tone", TONES, "natural");
 
 const text = $("#text");
 function refresh() {
@@ -122,7 +115,8 @@ $("#speakBtn").addEventListener("click", () => {
   const value = text.value.trim();
   if (!value) return say("Уншуулах текстээ бичнэ үү.", true);
   if (value.length > MAX) return say(`Текст ${MAX} тэмдэгтээс хэтэрлээ. Богиносгоно уу.`, true);
-  const req = { mode, text: value, voice: picked("voice"), voice2: picked("voice2"), speed: picked("speed") };
+  if (!picked("voice")) return say("Эхлээд хоолойгоо сонгоно уу.", true);
+  const req = { mode, text: value, voice: picked("voice"), voice2: picked("voice2"), tone: picked("tone") };
   busy($("#speakBtn"), "Уншиж байна…", async () => {
     addTake(await (await api("speak", req)).arrayBuffer(), req);
   });
@@ -169,7 +163,7 @@ function addTake(buf, req) {
   const url = URL.createObjectURL(toMp3(wav));
   const audio = new Audio(url);
   const no = ++takeNo;
-  const name = (id) => VOICES.find((v) => v[0] === id)[1];
+  const name = (id) => VOICES.find((v) => v[0] === id)?.[1] || "Хоолой";
   const who = req.mode === "dialogue" ? `${name(req.voice)}, ${name(req.voice2)}` : name(req.voice);
 
   const li = document.createElement("li");
@@ -220,7 +214,30 @@ $("#codeBtn").addEventListener("click", () => $("#codeDlg").showModal());
 $("#codeDlg").addEventListener("close", () => {
   if ($("#codeDlg").returnValue === "ok") {
     store.set($("#codeInput").value.trim());
-    say("Код хадгалагдлаа. Дахин оролдоно уу.");
+    loadVoices();
   }
   $("#codeInput").value = "";
 });
+
+// ElevenLabs-д нэмсэн хоолойнуудыг татаж харуулна.
+async function loadVoices() {
+  const keep = [picked("voice"), picked("voice2")];
+  const note = (t) => { $("#voiceNote").textContent = t; };
+  note("Хоолойнуудыг ачаалж байна…");
+  try {
+    const { voices } = await (await api("voices", {})).json();
+    const seen = { female: 0, male: 0 };
+    VOICES = voices.map((v) => {
+      const list = FACES[v.gender];
+      const sex = { female: "эмэгтэй", male: "эрэгтэй" }[v.gender] || "";
+      return [v.id, v.name, [sex, v.note].filter(Boolean).join(", "), list && list[seen[v.gender]++ % list.length]];
+    });
+    const has = (id) => VOICES.some((v) => v[0] === id);
+    $("#voices").replaceChildren(); $("#voices2").replaceChildren();
+    options($("#voices"), "voice", VOICES, has(keep[0]) ? keep[0] : VOICES[0]?.[0]);
+    options($("#voices2"), "voice2", VOICES, has(keep[1]) ? keep[1] : (VOICES[1] || VOICES[0])?.[0]);
+    note(VOICES.length ? "" : "Хоолой алга. ElevenLabs-ийн Voice Library дээр + дарж нэмээд шинэчилнэ үү.");
+  } catch (e) { note(e.message); }
+}
+$("#reloadVoices").addEventListener("click", loadVoices);
+if (store.get() || ["localhost", "127.0.0.1"].includes(location.hostname)) loadVoices();

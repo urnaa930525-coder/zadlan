@@ -27,7 +27,7 @@ const safeDecode = (p) => { try { return decodeURIComponent(p); } catch { return
 
 createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
-  const api = path.match(/^\/api\/(speak|write)$/);
+  const api = path.match(/^\/api\/(speak|write|voices)$/);
   if (api) {
     const chunks = [];
     let size = 0;
@@ -55,5 +55,5 @@ createServer(async (req, res) => {
   }
 }).listen(port, online ? "0.0.0.0" : "127.0.0.1", () => {
   console.log(`Zarlan: http://localhost:${port}`);
-  if (!env.CHIMEGE_TOKEN) console.log("CHIMEGE_TOKEN is empty.");
+  if (!env.ELEVENLABS_API_KEY) console.log("ELEVENLABS_API_KEY is empty.");
 });
