@@ -55,5 +55,5 @@ createServer(async (req, res) => {
   }
 }).listen(port, online ? "0.0.0.0" : "127.0.0.1", () => {
   console.log(`Zarlan: http://localhost:${port}`);
-  if (!env.GEMINI_API_KEY) console.log("GEMINI_API_KEY is empty. Add it to the .env file.");
+  if (!env.CHIMEGE_TOKEN) console.log("CHIMEGE_TOKEN is empty.");
 });

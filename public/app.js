@@ -1,14 +1,12 @@
 const MAX = 600;
 const VOICES = [
-  ["Sulafat", "Сарнай", "эмэгтэй, дулаан"], ["Laomedeia", "Анужин", "эмэгтэй, эрч хүчтэй"],
-  ["Leda", "Номин", "эмэгтэй, залуу"], ["Kore", "Солонго", "эмэгтэй, хатуу"],
-  ["Achernar", "Уянга", "эмэгтэй, зөөлөн"], ["Puck", "Тэмүүлэн", "эрэгтэй, хөгжилтэй"],
-  ["Charon", "Бат", "эрэгтэй, мэдээлэгч"], ["Fenrir", "Тулга", "эрэгтэй, хөөрүү"],
-  ["Achird", "Билгүүн", "эрэгтэй, найрсаг"], ["Algieba", "Эрдэнэ", "эрэгтэй, намуун"],
-  ["child-girl", "Энэрэл", "охин хүүхэд"], ["child-boy", "Тэнүүн", "хүү хүүхэд"],
+  ["FEMALE1v2", "Сарнай", "эмэгтэй", "Sulafat"], ["FEMALE2v2", "Анужин", "эмэгтэй", "Laomedeia"],
+  ["FEMALE3v2", "Номин", "эмэгтэй", "Leda"], ["FEMALE4v2", "Солонго", "эмэгтэй", "Kore"],
+  ["FEMALE5v2", "Уянга", "эмэгтэй", "Achernar"], ["MALE1v2", "Тэмүүлэн", "эрэгтэй", "Puck"],
+  ["MALE2v2", "Бат", "эрэгтэй", "Charon"], ["MALE3v2", "Билгүүн", "эрэгтэй", "Achird"],
+  ["MALE4v2", "Эрдэнэ", "эрэгтэй", "Algieba"],
 ];
-const face = (id) => `/faces/${id}.${id.startsWith("child") ? "svg" : "jpg"}`;
-const STYLES = [["energetic", "Эрч хүчтэй"], ["warm", "Дулаан"], ["calm", "Тайван"], ["premium", "Тансаг"], ["whisper", "Шивнэсэн"], ["news", "Мэдээний"]];
+const SPEEDS = [["0.85", "Тайван"], ["1", "Хэвийн"], ["1.15", "Хурдан"]];
 const SAMPLE_DIALOGUE = "1: Чи энэ буйданг хаанаас авсан юм бэ?\n2: Нууц шүү. Хагас үнээр нь авчихсан.\n1: Юу? Надад яагаад хэлээгүй юм бэ!";
 
 const $ = (s) => document.querySelector(s);
@@ -19,20 +17,20 @@ const store = {
 };
 
 function options(box, name, items, selected) {
-  for (const [value, label, note] of items) {
+  for (const [value, label, note, face] of items) {
     const el = document.createElement("label");
     const input = Object.assign(document.createElement("input"), { type: "radio", name, value, checked: value === selected });
     const span = document.createElement("span");
     span.textContent = label;
-    if (note) span.prepend(Object.assign(document.createElement("img"), { src: face(value), alt: "", loading: "lazy" }));
+    if (note) span.prepend(Object.assign(document.createElement("img"), { src: `/faces/${face}.jpg`, alt: "", loading: "lazy" }));
     if (note) span.append(Object.assign(document.createElement("small"), { textContent: note }));
     el.append(input, span);
     box.append(el);
   }
 }
-options($("#voices"), "voice", VOICES, "Sulafat");
-options($("#voices2"), "voice2", VOICES, "Puck");
-options($("#styles"), "style", STYLES, "energetic");
+options($("#voices"), "voice", VOICES, "FEMALE3v2");
+options($("#voices2"), "voice2", VOICES, "MALE1v2");
+options($("#styles"), "speed", SPEEDS, "1");
 
 const text = $("#text");
 function refresh() {
@@ -114,7 +112,7 @@ $("#briefForm").addEventListener("submit", (e) => {
 
 $("#normBtn").addEventListener("click", () => busy($("#normBtn"), "Хөрвүүлж байна…", async () => {
   const before = mode;
-  const { text: out } = await (await api("write", { task: "normalize", text: text.value })).json();
+  const { text: out } = await (await api("write", { task: "normalize", mode, text: text.value })).json();
   if (mode !== before) { drafts[before] = out; return; }
   text.value = out;
   refresh();
@@ -124,7 +122,7 @@ $("#speakBtn").addEventListener("click", () => {
   const value = text.value.trim();
   if (!value) return say("Уншуулах текстээ бичнэ үү.", true);
   if (value.length > MAX) return say(`Текст ${MAX} тэмдэгтээс хэтэрлээ. Богиносгоно уу.`, true);
-  const req = { mode, text: value, voice: picked("voice"), voice2: picked("voice2"), style: picked("style") };
+  const req = { mode, text: value, voice: picked("voice"), voice2: picked("voice2"), speed: picked("speed") };
   busy($("#speakBtn"), "Уншиж байна…", async () => {
     addTake(await (await api("speak", req)).arrayBuffer(), req);
   });

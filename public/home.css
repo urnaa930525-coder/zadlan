@@ -45,7 +45,7 @@ main section { padding: clamp(56px, 9vw, 120px) clamp(16px, 4vw, 56px) 0; scroll
 .how li { counter-increment: s; }
 .how li::before { content: counter(s); display: block; font: 300 76px/1 var(--display); color: var(--wine); margin-bottom: 16px; }
 .how p { color: var(--soft); margin-top: 6px; }
-.names { margin-top: 36px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 36px 16px; }
+.names { margin-top: 36px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 16px; }
 .names h3 { font: 400 clamp(22px, 2.2vw, 30px)/1.2 var(--display); }
 .names p { color: var(--soft); font-size: 15px; margin: 2px 0 12px; }
 .names img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }

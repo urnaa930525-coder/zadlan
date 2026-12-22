@@ -13,15 +13,15 @@
 1. Zip-ийг шинээр задална. `.env` файлтай хавтсыг GitHub руу бүү оруулаарай: вэбээр чирж оруулахад `.gitignore` үйлчлэхгүй.
 2. GitHub дээр **Private** repository үүсгээд `zarlan` хавтас доторх бүх файлыг чирж оруулна.
 3. Render дээр New, Blueprint сонгоод repository-гоо холбоно.
-4. Асуухад `GEMINI_API_KEY`, `ACCESS_CODE` хоёр утгаа оруулна. `ACCESS_CODE` бол өөрөө зохиосон урт код.
+4. Асуухад `CHIMEGE_TOKEN` (дуу), `GEMINI_API_KEY` (зохиол), `ACCESS_CODE` гурван утгаа оруулна. `ACCESS_CODE` бол өөрөө зохиосон урт код.
 5. Сайт нээгдмэгц Студи хуудасны "Хандах код" дээр тэр кодоо оруулна.
 
 Netlify дээр ч ажиллана (`netlify.toml` бэлэн).
 Google AI Studio дээр зардлын хязгаар бас тавиарай.
 
 ## 3. Юуг хаанаас өөрчлөх вэ
-- Хоолойн нэр: `public/app.js`-ийн `VOICES`. Шинэ хоолойг `lib/core.mjs`-ийн `VOICES`-д бас нэмнэ.
-- Өнгө аяс, зарын зохиолын дүрэм: `lib/core.mjs`
+- Хоолойн нэр: `public/app.js`-ийн `VOICES`. Чимэгэгийн хоолойн жагсаалт: `lib/core.mjs`-ийн `VOICES`.
+- Зарын зохиолын дүрэм: `lib/core.mjs`
 - Өнгө, фонт: `public/style.css`
 - Нүүр хуудас: `public/index.html`, студи: `public/studio.html`
 
