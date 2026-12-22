@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}AI дохио{% endblock %}
+{% block body %}
+<div class="card">
+  <h2 style="font-size:22px">📡 AI-ийн дохионы түүх</h2>
+  <p class="muted">Агент койн бүрийг цаг тутам шинжилж, дүгнэлтээ энд нийтэлдэг.</p>
+  <div class="scroll"><table>
+    <tr><th>Цаг</th><th>Койн</th><th>Үнэ</th><th>RSI</th><th>Дохио</th><th>Итгэл</th><th>Шалтгаан</th></tr>
+    {% for s in sigs %}
+    <tr><td class="muted">{{ s.time|ub }}</td><td><b>{{ s.symbol }}</b></td><td>{{ s.price|money }}</td>
+        <td>{{ '%.0f'|format(s.rsi) }}</td><td><span class="badge {{ s.action }}">{{ s.action }}</span></td>
+        <td>{{ '%.0f'|format(s.confidence*100) }}%</td><td class="reason">{{ s.reason }}</td></tr>
+    {% else %}<tr><td colspan="7" class="muted">Дохио хараахан алга.</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endblock %}

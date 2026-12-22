@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Нүүр{% endblock %}
+{% block body %}
+<div class="card" style="padding:36px">
+  <h1>AI агент таны өмнөөс арилжаа хийнэ</h1>
+  <p style="font-size:17px;color:var(--muted);max-width:640px">
+    Бүртгүүлээд <b style="color:var(--text)">{{ start|money }} USDT хуурамч мөнгө</b> аваарай.
+    Claude AI криптогийн зах зээлийг цаг тутам шинжилж, таны сонгосон эрсдэлийн дүрмээр арилжаа хийнэ.
+    Эрсдэлгүйгээр AI арилжааг туршиж, бусадтай өрсөлдөөрэй.
+  </p>
+  <a class="btn" href="{{ url_for('register') }}">Үнэгүй эхлэх →</a>
+  <span class="muted" style="margin-left:12px">{{ users }} хэрэглэгч бүртгүүлсэн</span>
+</div>
+
+<div class="grid g4">
+  <div class="card"><h2>1. Бүртгүүлэх</h2><p class="muted">Имэйлээр 30 секундэд. Жинхэнэ мөнгө, карт хэрэггүй.</p></div>
+  <div class="card"><h2>2. Тохируулах</h2><p class="muted">Койнууд, stop-loss, нэг арилжааны хэмжээгээ сонгоно.</p></div>
+  <div class="card"><h2>3. AI арилжаална</h2><p class="muted">Агент 24/7 ажиглаж, авах, зарахдаа шалтгаанаа тайлбарлана.</p></div>
+  <div class="card"><h2>4. Өрсөлдөх</h2><p class="muted">Тэргүүлэгчдийн жагсаалтад хэн хамгийн их ашиг олсныг харна.</p></div>
+</div>
+
+{% if signals %}
+<div class="card">
+  <h2>AI-ийн сүүлийн дохио</h2>
+  <div class="scroll"><table>
+    <tr><th>Койн</th><th>Үнэ</th><th>Дохио</th><th>Шалтгаан</th></tr>
+    {% for s in signals %}
+    <tr><td><b>{{ s.symbol }}</b></td><td>{{ s.price|money }}</td>
+        <td><span class="badge {{ s.action }}">{{ s.action }}</span></td><td class="reason">{{ s.reason }}</td></tr>
+    {% endfor %}
+  </table></div>
+</div>
+{% endif %}
+{% endblock %}

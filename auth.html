@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Бүртгүүлэх' if mode == 'register' else 'Нэвтрэх' }}{% endblock %}
+{% block body %}
+<div class="card" style="max-width:420px;margin:30px auto">
+  <h2 style="font-size:22px">{{ 'Бүртгүүлэх' if mode == 'register' else 'Нэвтрэх' }}</h2>
+  <form method="post">
+    {% if mode == 'register' %}
+      <label>Нэр (тэргүүлэгчдийн жагсаалтад харагдана)</label>
+      <input type="text" name="name" required maxlength="80">
+    {% endif %}
+    <label>Имэйл</label><input type="email" name="email" required>
+    <label>Нууц үг</label><input type="password" name="password" required minlength="6">
+    <button class="btn" style="width:100%;margin-top:18px">{{ 'Бүртгүүлэх' if mode == 'register' else 'Нэвтрэх' }}</button>
+  </form>
+  <p class="muted" style="text-align:center;margin-top:14px">
+    {% if mode == 'register' %}Бүртгэлтэй юу? <a href="{{ url_for('login') }}" style="color:var(--accent)">Нэвтрэх</a>
+    {% else %}Бүртгэлгүй юу? <a href="{{ url_for('register') }}" style="color:var(--accent)">Бүртгүүлэх</a>{% endif %}
+  </p>
+</div>
+{% endblock %}

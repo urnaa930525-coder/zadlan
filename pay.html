@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Төлбөр{% endblock %}
+{% block body %}
+<div class="card" style="max-width:460px;margin:20px auto;text-align:center">
+  <h2 style="font-size:22px">QPay-ээр төлөх</h2>
+  <p>Premium {{ plan.name }} — <b>{{ '{:,}'.format(pay.amount) }}₮</b></p>
+
+  <div id="paid" style="display:none">
+    <p style="font-size:40px;margin:10px">✅</p>
+    <p><b>Төлбөр амжилттай!</b> Premium идэвхжлээ.</p>
+    <a class="btn" href="{{ url_for('dashboard') }}">Миний данс руу</a>
+  </div>
+
+  <div id="waiting">
+    {% if pay.qr_image %}
+      <img src="data:image/png;base64,{{ pay.qr_image }}" alt="QPay QR" style="width:240px;background:#fff;padding:10px;border-radius:12px">
+      <p class="muted">Банкны аппаараа QR кодыг уншуулна уу</p>
+    {% endif %}
+
+    {% if urls %}
+      <p class="muted" style="margin-top:14px">Утсан дээрээ бол банкаа сонгоно уу:</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        {% for b in urls %}
+        <a href="{{ b.link }}" style="font-size:11px;color:var(--muted)">
+          <img src="{{ b.logo }}" alt="" style="width:48px;height:48px;border-radius:12px;display:block;margin:0 auto 4px">{{ b.name }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if demo %}
+      <div class="flash" style="margin-top:14px;text-align:left">
+        🧪 <b>DEMO горим:</b> QPay-ийн түлхүүр тохируулаагүй тул жинхэнэ QR үүсээгүй.
+        Урсгалыг туршихын тулд доорх товчийг дарна уу.
+      </div>
+      <form method="post" action="{{ url_for('premium_demo_pay', pid=pay.id) }}">
+        <button class="btn">Төлсөн гэж турших</button>
+      </form>
+    {% else %}
+      <p class="muted" style="margin-top:14px">⏳ Төлбөр хүлээж байна… Төлсний дараа энэ хуудас автоматаар шинэчлэгдэнэ.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if not demo %}
+<script>
+const done = () => { document.getElementById("waiting").style.display = "none";
+                     document.getElementById("paid").style.display = "block"; };
+{% if pay.status == 'PAID' %}done();{% else %}
+const t = setInterval(() => fetch("{{ url_for('premium_status', pid=pay.id) }}")
+  .then(r => r.json()).then(d => { if (d.paid) { clearInterval(t); done(); } }), 4000);
+{% endif %}
+</script>
+{% endif %}
+{% endblock %}

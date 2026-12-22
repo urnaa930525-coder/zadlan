@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Premium{% endblock %}
+{% block body %}
+<div class="card" style="text-align:center;padding:30px">
+  <h1>✨ AI Trader Premium</h1>
+  <p class="muted" style="font-size:15px">AI агентаа бүрэн чадлаар нь ашиглаж, тэргүүлэгчдийн эгнээнд гараарай.</p>
+  {% if u and u.is_premium %}
+    <p><span class="badge BUY">Premium идэвхтэй</span> {{ u.premium_until|ub('%Y-%m-%d') }} хүртэл. Доорхоос сунгаж болно.</p>
+  {% endif %}
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h2>Үнэгүй</h2>
+    <div class="val" style="font-size:28px;font-weight:800">0₮</div>
+    <ul class="muted" style="line-height:1.9;padding-left:18px">
+      <li>{{ free_coins }} койн сонгох</li>
+      <li>Нэг арилжаанд дансны 20% хүртэл</li>
+      <li>AI-ийн шинжилгээ, тайлбар</li>
+      <li>Тэргүүлэгчдийн жагсаалт</li>
+    </ul>
+  </div>
+  <div class="card" style="border-color:var(--accent)">
+    <h2>Premium <span class="badge BUY">Санал болгох</span></h2>
+    <div class="val" style="font-size:28px;font-weight:800">{{ '{:,}'.format(plans.month.amount) }}₮ <small class="muted">/ сар</small></div>
+    <ul style="line-height:1.9;padding-left:18px">
+      <li>Бүх 5 койн (BTC, ETH, SOL, BNB, XRP)</li>
+      <li>Нэг арилжаанд дансны 50% хүртэл</li>
+      <li>Эрсдэлийн бүх тохиргоог чөлөөтэй өөрчлөх</li>
+      <li>Тэргүүлэгчдийн жагсаалтад ✨ тэмдэг</li>
+    </ul>
+    {% if u %}
+      {% for key, p in plans.items() %}
+      <form method="post" action="{{ url_for('premium_buy', plan=key) }}" style="display:inline-block;margin:6px 6px 0 0">
+        <button class="btn {{ '' if key == 'month' else 'ghost' }}">{{ p.name }} — {{ '{:,}'.format(p.amount) }}₮</button>
+      </form>
+      {% endfor %}
+      <p class="muted">QPay-ээр бүх банкны аппаар төлнө. Автоматаар сунгагдахгүй.</p>
+    {% else %}
+      <a class="btn" href="{{ url_for('register') }}">Бүртгүүлээд авах</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

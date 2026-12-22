@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Миний данс{% endblock %}
+{% block body %}
+<h2 style="font-size:22px">Сайн байна уу, {{ u.name }} 👋
+  {% if u.active %}<span class="badge BUY">Агент идэвхтэй</span>{% else %}<span class="badge HOLD">Агент зогссон</span>{% endif %}
+  {% if u.is_premium %}<span class="badge" style="background:#78350f;color:#fcd34d">✨ Premium · {{ u.premium_until|ub('%Y-%m-%d') }} хүртэл</span>{% endif %}</h2>
+{% if not u.is_premium %}
+<div class="card" style="border-color:var(--amber);display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+  <div style="flex:1;min-width:200px"><b>✨ Premium-д шилжих</b><br><span class="muted">Бүх 5 койн, 50% хүртэлх арилжаа, бүх тохиргоо. Сард {{ '{:,}'.format(plans.month.amount) }}₮-өөс.</span></div>
+  <a class="btn" href="{{ url_for('premium') }}">Дэлгэрэнгүй</a>
+</div>
+{% endif %}
+
+<div class="grid g4">
+  <div class="card stat"><div class="label">Нийт данс</div><div class="val">{{ stats.equity|money }} <small class="muted">USDT</small></div></div>
+  <div class="card stat"><div class="label">Нийт өгөөж</div><div class="val {{ 'pos' if stats.ret >= 0 else 'neg' }}">{{ '%+.2f'|format(stats.ret) }}%</div></div>
+  <div class="card stat"><div class="label">Бэлэн мөнгө</div><div class="val">{{ u.cash|money }}</div></div>
+  <div class="card stat"><div class="label">Хаагдсан арилжаа / Амжилт</div><div class="val">{{ stats.trades }} / {{ '%.0f'|format(stats.winrate) }}%</div></div>
+</div>
+
+<div class="card">
+  <h2>Дансны өсөлт</h2>
+  <canvas id="eq" height="90"></canvas>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h2>Нээлттэй позиц</h2>
+    {% if positions %}
+    <div class="scroll"><table>
+      <tr><th>Койн</th><th>Авсан үнэ</th><th>Одоо</th><th>Үнэ цэнэ</th><th>%</th></tr>
+      {% for p in positions %}
+      <tr><td><b>{{ p.symbol }}</b></td><td>{{ p.entry|money }}</td><td>{{ p.price|money }}</td>
+          <td>{{ p.value|money }}</td><td class="{{ 'pos' if p.pnl_pct >= 0 else 'neg' }}">{{ '%+.2f'|format(p.pnl_pct) }}%</td></tr>
+      {% endfor %}
+    </table></div>
+    {% else %}<p class="muted">Одоогоор позиц алга. AI тохиромжтой үеийг хүлээж байна.</p>{% endif %}
+
+    <h2 style="margin-top:20px">AI-ийн одоогийн дүгнэлт</h2>
+    {% for s in signals %}
+      <p style="margin:8px 0"><span class="badge {{ s.action }}">{{ s.action }}</span> <b>{{ s.symbol }}</b>
+      <span class="reason">— {{ s.reason }}</span></p>
+    {% else %}<p class="muted">Агент удахгүй анхны шинжилгээгээ хийнэ.</p>{% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>⚙️ Миний агентын тохиргоо</h2>
+    <form method="post" action="{{ url_for('settings') }}">
+      <label>Арилжаа хийх койнууд {% if not u.is_premium %}(үнэгүй: 2 хүртэл){% endif %}</label>
+      <div class="chips">
+        {% for c in coins %}
+        <label><input type="checkbox" name="symbols" value="{{ c }}" {{ 'checked' if c in u.symbol_list }}> {{ c.split('/')[0] }}</label>
+        {% endfor %}
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+        <div><label>Нэг арилжааны хэмжээ (% данснаас)</label>
+          <input type="number" name="max_position" min="5" max="{{ 50 if u.is_premium else 20 }}" value="{{ (u.max_position*100)|round|int }}"></div>
+        <div><label>AI-ийн доод итгэл (%)</label>
+          <input type="number" name="min_conf" min="50" max="95" value="{{ (u.min_confidence*100)|round|int }}"></div>
+        <div><label>Stop-loss (% унахад зарна)</label>
+          <input type="number" name="stop_loss" min="1" max="20" step="0.5" value="{{ u.stop_loss_pct*100 }}"></div>
+        <div><label>Take-profit (% өсөхөд зарна)</label>
+          <input type="number" name="take_profit" min="1" max="50" step="0.5" value="{{ u.take_profit_pct*100 }}"></div>
+      </div>
+      <div class="chips" style="margin-top:12px"><label><input type="checkbox" name="active" {{ 'checked' if u.active }}> Агентыг идэвхжүүлэх</label></div>
+      <button class="btn" style="margin-top:12px">Хадгалах</button>
+    </form>
+    <form method="post" action="{{ url_for('reset') }}" onsubmit="return confirm('Дансаа эхнээс нь эхлүүлэх үү? Бүх түүх устна.')" style="margin-top:14px">
+      <button class="btn danger">Дансаа дахин эхлүүлэх</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Арилжааны түүх</h2>
+  {% if trades %}
+  <div class="scroll"><table>
+    <tr><th>Цаг</th><th>Койн</th><th></th><th>Үнэ</th><th>Дүн</th><th>Ашиг</th><th>AI-ийн шалтгаан</th></tr>
+    {% for t in trades %}
+    <tr><td class="muted">{{ t.time|ub }}</td><td><b>{{ t.symbol }}</b></td>
+        <td><span class="badge {{ t.side }}">{{ 'АВСАН' if t.side == 'BUY' else 'ЗАРСАН' }}</span></td>
+        <td>{{ t.price|money }}</td><td>{{ t.usdt|money }}</td>
+        <td class="{{ 'pos' if (t.pnl or 0) >= 0 else 'neg' }}">{{ '%+.2f'|format(t.pnl) if t.pnl is not none else '' }}</td>
+        <td class="reason">{{ t.reason }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">Одоохондоо арилжаа хийгдээгүй байна.</p>{% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>
+fetch("{{ url_for('api_equity') }}").then(r => r.json()).then(d => {
+  if (!window.Chart) return;
+  new Chart(document.getElementById("eq"), {
+    type: "line",
+    data: { labels: d.labels, datasets: [{ data: d.values, borderColor: "#6366f1", backgroundColor: "rgba(99,102,241,.12)",
+            fill: true, tension: .25, pointRadius: 0, borderWidth: 2 }] },
+    options: { plugins: { legend: { display: false } },
+               scales: { x: { ticks: { color: "#8a97ab", maxTicksLimit: 8 }, grid: { color: "#1f2a3a" } },
+                         y: { ticks: { color: "#8a97ab" }, grid: { color: "#1f2a3a" } } } }
+  });
+});
+</script>
+{% endblock %}

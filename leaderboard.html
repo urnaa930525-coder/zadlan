@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Тэргүүлэгчид{% endblock %}
+{% block body %}
+<div class="card">
+  <h2 style="font-size:22px">🏆 Тэргүүлэгчид</h2>
+  <p class="muted">Хэний AI агент хамгийн их ашиг олж байна вэ? Тохиргоогоо сайжруулаад дээшээ гараарай.</p>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Нэр</th><th>Данс (USDT)</th><th>Өгөөж</th></tr>
+    {% for r in rows %}
+    <tr style="{{ 'background:#1e1b4b' if r.me }}"><td>{{ ['🥇','🥈','🥉'][loop.index0] if loop.index <= 3 else loop.index }}</td>
+        <td><b>{{ r.name }}</b>{{ ' ✨' if r.premium }}{{ ' (та)' if r.me }}</td><td>{{ r.equity|money }}</td>
+        <td class="{{ 'pos' if r.ret >= 0 else 'neg' }}">{{ '%+.2f'|format(r.ret) }}%</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">Хэрэглэгч алга.</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endblock %}
