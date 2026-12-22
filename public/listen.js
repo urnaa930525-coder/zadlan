@@ -4,7 +4,7 @@ const PAGES = {
   "#text-bolgoh": { title: "Ярианаас текст", lead: "Бичлэгээ оруулбал ярьсан үгийг нь текст болгож өгнө.", go: "Текст болгох" },
   "#hadmal": { title: "Хадмал", lead: "Видеогоо оруулбал монгол хадмалыг цагтай нь тааруулж, видеон дээр чинь шууд наагаад MP4 болгож өгнө.", go: "Хадмал гаргах" },
 };
-let page = null, file = null, heard = null, cues = [], edited = false, working = false;
+let page = null, file = null, sound = null, heard = null, results = {}, engine = "eleven", cues = [], edited = false, working = false;
 
 function route() {
   page = PAGES[location.hash] || null;
@@ -24,7 +24,7 @@ function show() {
   if (!working) $("#listenBtn").textContent = page?.go || "";
   $("#listenBtn").hidden = Boolean(heard);
   $("#listenBtn").disabled = !file || working;
-  $("#file").disabled = working;
+  $("#file").disabled = $("#engines").disabled = working;
   $("#textOut").hidden = !heard || sub;
   $("#subOut").hidden = !heard || !sub;
   if (!sub) $("#video").pause();
@@ -34,7 +34,7 @@ function show() {
 function choose(f) {
   if (!f || working) return;
   if (f.size > MAX_FILE) return say("Файл 300 MB-аас том байна. Богиносгоод дахин оруулна уу.", true, "#fmsg");
-  file = f; heard = null; cues = []; edited = false;
+  file = f; sound = null; results = {}; heard = null; cues = []; edited = false;
   $("#fileName").textContent = f.name;
   $("#pick").textContent = "Өөр файл оруулах";
   $("#drop").classList.add("has");
@@ -92,9 +92,9 @@ $("#listenBtn").addEventListener("click", async () => {
   working = true;
   show();
   await busy(btn, "Дууг салгаж байна…", async () => {
-    const blob = await soundOf(file, (n) => { btn.textContent = `Дууг салгаж байна… ${n}%`; });
+    sound ||= await soundOf(file, (n) => { btn.textContent = `Дууг салгаж байна… ${n}%`; });
     btn.textContent = "Сонсож байна…";
-    heard = await (await api("transcribe", blob)).json();
+    heard = results[engine] = await (await api("transcribe", sound, { "x-engine": engine })).json();
     $("#heard").value = heard.text;
     cut();
     say("Бэлэн. Нэр, тоо, гадаад үгийг заавал шалгаарай.", false, "#fmsg");
@@ -102,6 +102,21 @@ $("#listenBtn").addEventListener("click", async () => {
   working = false;
   show();
 });
+
+// Нэг бичлэгийг хоёр системээр таниулж харьцуулна. Таниулсан үр дүн хадгалагдана.
+document.querySelectorAll('[name="engine"]').forEach((r) => r.addEventListener("change", () => {
+  if (edited && !confirm("Солбол таны засвар арилна. Үргэлжлүүлэх үү?")) {
+    document.querySelector(`[name="engine"][value="${engine}"]`).checked = true;
+    return;
+  }
+  engine = r.value;
+  heard = results[engine] || null;
+  edited = false;
+  resetBurn();
+  say("", false, "#fmsg");
+  if (heard) { $("#heard").value = heard.text; cut(); }
+  show();
+}));
 
 // Үгсийг өгүүлбэр, завсарлага, уртаар нь хадмал болгож хуваана.
 function split(words, max) {

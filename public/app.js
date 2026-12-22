@@ -65,12 +65,12 @@ function say(message, bad = false, out = "#msg") {
   $(out).classList.toggle("bad", bad);
 }
 
-async function api(route, body) {
+async function api(route, body, extra = {}) {
   let res;
   try {
     res = await fetch(`/api/${route}`, {
       method: "POST",
-      headers: { "Content-Type": body instanceof Blob ? body.type : "application/json", "x-access-code": encodeURIComponent(store.get()) },
+      headers: { "Content-Type": body instanceof Blob ? body.type : "application/json", "x-access-code": encodeURIComponent(store.get()), ...extra },
       body: body instanceof Blob ? body : JSON.stringify(body),
     });
   } catch {
