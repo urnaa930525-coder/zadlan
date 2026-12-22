@@ -36,7 +36,8 @@ function choose(f) {
   if (f.size > MAX_FILE) return say("Файл 300 MB-аас том байна. Богиносгоод дахин оруулна уу.", true, "#fmsg");
   file = f; heard = null; cues = []; edited = false;
   $("#fileName").textContent = f.name;
-  $("#drop span").textContent = "Өөр бичлэг оруулах бол энд дарна.";
+  $("#pick").textContent = "Өөр файл оруулах";
+  $("#drop").classList.add("has");
   if ($("#video").src) URL.revokeObjectURL($("#video").src);
   $("#video").src = URL.createObjectURL(f);
   $("#video").classList.toggle("sound", f.type.startsWith("audio/"));
