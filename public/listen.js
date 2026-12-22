@@ -2,7 +2,7 @@
 const MAX_MIN = 15, MAX_FILE = 300e6, MAX_SEND = 20e6;
 const PAGES = {
   "#text-bolgoh": { title: "Ярианаас текст", lead: "Бичлэгээ оруулбал ярьсан үгийг нь текст болгож өгнө.", go: "Текст болгох" },
-  "#hadmal": { title: "Хадмал", lead: "Видеогоо оруулбал цагтай нь таарсан монгол хадмалын SRT файл гаргана. CapCut, Premiere, YouTube дээр оруулж болно.", go: "Хадмал гаргах" },
+  "#hadmal": { title: "Хадмал", lead: "Видеогоо оруулбал монгол хадмалыг цагтай нь тааруулж, видеон дээр чинь шууд наагаад MP4 болгож өгнө.", go: "Хадмал гаргах" },
 };
 let page = null, file = null, heard = null, cues = [], edited = false, working = false;
 
@@ -28,7 +28,7 @@ function show() {
   $("#textOut").hidden = !heard || sub;
   $("#subOut").hidden = !heard || !sub;
   if (!sub) $("#video").pause();
-  if (sub) sizeCues();
+  if (sub && heard) { sizeCues(); caption(); }
 }
 
 function choose(f) {
@@ -41,7 +41,7 @@ function choose(f) {
   if ($("#video").src) URL.revokeObjectURL($("#video").src);
   $("#video").src = URL.createObjectURL(f);
   $("#video").classList.toggle("sound", f.type.startsWith("audio/"));
-  $("#caption").textContent = "";
+  resetBurn();
   say("", false, "#fmsg");
   show();
 }
@@ -149,11 +149,12 @@ document.querySelectorAll('input[name="cue"]').forEach((r) => r.addEventListener
   size = r.value;
   cut();
   sizeCues();
+  caption();
 }));
 
 function caption() {
   const t = $("#video").currentTime, i = cues.findIndex((c) => t >= c.start && t < c.end);
-  $("#caption").textContent = i < 0 ? "" : cues[i].text.trim();
+  paintCaption(i < 0 ? "" : cues[i].text.trim());
   [...$("#cues").children].forEach((li, n) => li.classList.toggle("on", n === i));
 }
 $("#video").addEventListener("timeupdate", caption);
@@ -176,5 +177,3 @@ $("#copyBtn").addEventListener("click", async () => {
   catch { $("#heard").select(); say("Текстийг сонголоо. Ctrl+C дарж хуулна уу.", false, "#fmsg"); }
 });
 
-addEventListener("hashchange", route);
-route();

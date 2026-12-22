@@ -123,9 +123,16 @@ h1 { margin: 0 0 6px; font: 400 clamp(30px, 3.6vw, 44px)/1.15 var(--display); }
 .player { position: sticky; top: 16px; background: #2b0e17; border-radius: 3px; overflow: hidden; }
 .player video { display: block; width: 100%; max-height: 72vh; }
 .player video.sound { height: 220px; }
-#caption { position: absolute; left: 12px; right: 12px; bottom: 74px; text-align: center; color: #fff; font-weight: 700; font-size: 21px; line-height: 1.3; text-shadow: 0 0 4px #000, 0 1px 10px #000; pointer-events: none; }
+#caption { position: absolute; pointer-events: none; }
+#burnBox { display: grid; gap: 16px; }
+.looks { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+#burnMsg:empty { display: none; }
+#burnMsg.bad { color: var(--bad); font-weight: 600; }
+#done { flex-wrap: wrap; gap: 10px; }
+#done a { text-decoration: none; }
+#srtBtn { justify-self: start; }
 .cues { display: grid; gap: 16px; }
-#cues { list-style: none; max-height: 56vh; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#cues { list-style: none; max-height: 44vh; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 #cues li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; align-items: start; padding: 6px 8px 6px 0; }
 #cues li.on { background: var(--board); }
 #cues .link { font-variant-numeric: tabular-nums; text-align: right; }
