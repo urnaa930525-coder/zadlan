@@ -1,6 +1,6 @@
 const MAX = 600;
 let VOICES = [];
-const FACES = { female: ["Sulafat", "Achernar", "Leda", "Laomedeia", "Kore"], male: ["Puck", "Achird", "Charon", "Algieba"] };
+const FACES = { female: ["e1", "e2", "e3"], male: ["r1", "r2", "r3"] };
 const TONES = [["natural", "Байгалийн"], ["warm", "Дулаан"], ["excited", "Эрч хүчтэй"], ["calm", "Тайван"], ["playful", "Хөгжилтэй"], ["whisper", "Шивнэсэн"]];
 const SAMPLE_DIALOGUE = "1: Чи энэ буйданг хаанаас авсан юм бэ?\n2: Нууц шүү. Хагас үнээр нь авчихсан.\n1: Юу? Надад яагаад хэлээгүй юм бэ!";
 
