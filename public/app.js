@@ -28,9 +28,9 @@ options($("#styles"), "tone", TONES, "natural");
 const text = $("#text");
 function refresh() {
   const n = text.value.trim().length;
-  $("#count").textContent = `${n} / ${MAX} тэмдэгт, ойролцоогоор ${Math.round(n / 11)} сек`;
+  $("#count").textContent = n > MAX ? `${n} / ${MAX} тэмдэгт. ${n - MAX} тэмдэгт хасна уу` : `${n} / ${MAX} тэмдэгт, ойролцоогоор ${Math.round(n / 11)} сек`;
+  $("#clearBtn").hidden = $("#normBtn").hidden = !n;
   $("#count").classList.toggle("over", n > MAX);
-  text.classList.toggle("long", n > 130);
   text.style.height = "auto";
   text.style.height = `${text.scrollHeight}px`;
 }
@@ -51,6 +51,19 @@ function setMode(next) {
   $("#v1title").textContent = mode === "dialogue" ? "1-р хүний хоолой" : "Хоолой";
   refresh();
 }
+$("#pasteBtn").addEventListener("click", async () => {
+  try {
+    const clip = (await navigator.clipboard.readText()).trim();
+    if (!clip) return say("Хуулсан текст алга. Эхлээд текстээ хуулна уу.", true);
+    text.value = clip;
+    refresh();
+    say("Текст орлоо. Хоолойгоо сонгоод «Уншуулах» дарна уу.");
+  } catch {
+    text.focus();
+    say("Хөтөч зөвшөөрсөнгүй. Талбар дээр Ctrl+V дарж, утсан дээр удаан дараад «Paste» сонгоно уу.");
+  }
+});
+$("#clearBtn").addEventListener("click", () => { text.value = ""; refresh(); say(""); text.focus(); });
 document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener("change", () => setMode(r.value)));
 
 // Нүүр хуудаснаас сонгосон жишээ текст
@@ -117,7 +130,7 @@ $("#normBtn").addEventListener("click", () => busy($("#normBtn"), "Хөрвүү�
 
 $("#speakBtn").addEventListener("click", () => {
   const value = text.value.trim();
-  if (!value) return say("Уншуулах текстээ бичнэ үү.", true);
+  if (!value) { text.focus(); return say("Эхлээд уншуулах текстээ буулгана уу.", true); }
   if (value.length > MAX) return say(`Текст ${MAX} тэмдэгтээс хэтэрлээ. Богиносгоно уу.`, true);
   if (!picked("voice")) return say("Эхлээд хоолойгоо сонгоно уу.", true);
   const req = { mode, text: value, voice: picked("voice"), voice2: picked("voice2"), tone: picked("tone") };

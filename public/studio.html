@@ -23,8 +23,32 @@
 </nav>
 
 <main id="speakPage">
-  <section class="brief" aria-labelledby="h-brief">
-    <h2 id="h-brief">Юу зарлах вэ?</h2>
+  <section class="stage" aria-label="Студи">
+    <div class="board">
+      <div class="board-top">
+        <div class="seg on-board" role="radiogroup" aria-label="Уншлагын төрөл">
+          <label><input type="radio" name="mode" value="single" checked><span>Нэг хүн</span></label>
+          <label><input type="radio" name="mode" value="dialogue"><span>Хоёр хүн</span></label>
+        </div>
+        <button class="link" id="normBtn" type="button">Тоо, товчлолыг үгээр болгох</button>
+      </div>
+      <label class="ask" for="text">Уншуулах текстээ энд буулгаад «Уншуулах» дарна</label>
+      <textarea id="text" spellcheck="false" placeholder="Текстээ энд бичих эсвэл буулгах (Ctrl+V)"></textarea>
+      <p class="meta"><span id="count"></span><span id="modeHint" hidden>Мөр бүрийг 1: эсвэл 2: гэж эхлүүлнэ</span></p>
+      <div class="go">
+        <button class="btn main" id="speakBtn" type="button">Уншуулах</button>
+        <button class="btn ghost" id="pasteBtn" type="button">Текст буулгах</button>
+        <button class="link" id="clearBtn" type="button" hidden>Арилгах</button>
+      </div>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </div>
+    <section aria-labelledby="h-takes" id="takesWrap" hidden>
+      <h2 id="h-takes">Бэлэн болсон</h2>
+      <p class="hint">Хуудсаа хаавал арилна. Хэрэгтэйгээ татаж аваарай.</p>
+      <ol id="takes"></ol>
+    </section>
+    <details class="brief">
+      <summary>Текст байхгүй юу? AI-аар зохиол бичүүлэх</summary>
     <form id="briefForm">
       <label>Бүтээгдэхүүн, үйлчилгээ
         <input name="product" maxlength="120" placeholder="Жишээ: булангийн буйдан" required>
@@ -42,23 +66,9 @@
         <label><input type="radio" name="seconds" value="30"><span>30 сек</span></label>
       </fieldset>
       <button class="btn ghost" id="writeBtn">Зохиол бичүүлэх</button>
-      <p class="hint">Бэлэн тексттэй бол шууд самбар дээр бичээрэй.</p>
     </form>
-  </section>
+    </details>
 
-  <section class="stage" aria-label="Студи">
-    <div class="board">
-      <div class="board-top">
-        <div class="seg on-board" role="radiogroup" aria-label="Уншлагын төрөл">
-          <label><input type="radio" name="mode" value="single" checked><span>Нэг хүн</span></label>
-          <label><input type="radio" name="mode" value="dialogue"><span>Хоёр хүн</span></label>
-        </div>
-        <button class="link" id="normBtn" type="button">Тоо, товчлолыг үгээр болгох</button>
-      </div>
-      <label class="sr" for="text">Уншуулах текст</label>
-      <textarea id="text" spellcheck="false">Шинэ жил дөхлөө! Бүх буйдан хорин хувь хямдарлаа. Өнөөдөр ирж суугаад үзээрэй.</textarea>
-      <p class="meta"><span id="count"></span><span id="modeHint" hidden>Мөр бүрийг 1: эсвэл 2: гэж эхлүүлнэ</span></p>
-    </div>
 
     <div class="controls">
       <div>
@@ -76,14 +86,6 @@
       </div>
     </div>
 
-    <button class="btn main" id="speakBtn" type="button">Уншуулах</button>
-    <p id="msg" role="status" aria-live="polite"></p>
-
-    <section aria-labelledby="h-takes" id="takesWrap" hidden>
-      <h2 id="h-takes">Бэлэн болсон</h2>
-      <p class="hint">Хуудсаа хаавал арилна. Хэрэгтэйгээ татаж аваарай.</p>
-      <ol id="takes"></ol>
-    </section>
   </section>
 </main>
 
