@@ -13,3 +13,6 @@ services:
         sync: false
       - key: ACCESS_CODE
         sync: false
+      # on = кодгүй хүн өдөрт цөөн удаа үнэгүй ашиглана
+      - key: PUBLIC_ACCESS
+        sync: false

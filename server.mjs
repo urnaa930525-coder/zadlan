@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MAX_UPLOAD, checkAccess, decode, handle } from "./lib/core.mjs";
+import { MAX_UPLOAD, access, decode, handle } from "./lib/core.mjs";
+import { PUBLIC_UPLOAD } from "./lib/quota.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const pub = join(root, "public");
@@ -32,12 +33,15 @@ createServer(async (req, res) => {
     const chunks = [];
     // Кодгүй хүний том файлыг санах ойд хадгалахгүй; handle 401 буцаана.
     const upload = api[1] === "transcribe";
-    let keep = true;
-    if (upload) { try { checkAccess(decode(req.headers["x-access-code"]), env, !online); } catch { keep = false; } }
+    let keep = true, max = upload ? MAX_UPLOAD : 100_000;
+    if (upload) { try { if (access(decode(req.headers["x-access-code"]), env, !online) === "guest") max = PUBLIC_UPLOAD; } catch { keep = false; } }
     let size = 0;
     for await (const c of req) {
       size += c.length;
-      if (size > (upload ? MAX_UPLOAD : 100_000)) return res.writeHead(413).end();
+      if (size > max) {
+        res.writeHead(413, { "Content-Type": "application/json; charset=utf-8", Connection: "close" });
+        return res.end(JSON.stringify({ error: `Бичлэг хэт том байна. ${Math.round(max / 1e6)} MB хүртэл оруулна уу.` }));
+      }
       if (keep) chunks.push(c);
     }
     const request = new Request(`http://localhost${path}`, {
@@ -45,7 +49,7 @@ createServer(async (req, res) => {
       headers: Object.entries(req.headers).filter(([, v]) => typeof v === "string"),
       body: req.method === "POST" ? Buffer.concat(chunks) : undefined,
     });
-    const out = await handle(api[1], request, env, !online);
+    const out = await handle(api[1], request, env, !online, String(req.headers["cf-connecting-ip"] || String(req.headers["x-forwarded-for"] || "").split(",")[0] || req.socket.remoteAddress).trim());
     res.writeHead(out.status, Object.fromEntries(out.headers));
     return res.end(Buffer.from(await out.arrayBuffer()));
   }

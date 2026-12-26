@@ -240,4 +240,4 @@ async function loadVoices() {
   } catch (e) { note(e.message); }
 }
 $("#reloadVoices").addEventListener("click", loadVoices);
-if (store.get() || ["localhost", "127.0.0.1"].includes(location.hostname)) loadVoices();
+loadVoices();
