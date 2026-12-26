@@ -189,7 +189,7 @@ function addTake(buf, req) {
   play.setAttribute("aria-label", `${no}-р бичлэгийг тоглуулах`);
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
-  const dl = Object.assign(document.createElement("a"), { className: "btn ghost", href: url, download: `zarlan-${no}.mp3`, textContent: "MP3 татах" });
+  const dl = Object.assign(document.createElement("a"), { className: "btn ghost", href: url, download: `nextvoice-${no}.mp3`, textContent: "MP3 татах" });
   dl.style.cssText = "text-decoration:none;text-align:center";
   const info = Object.assign(document.createElement("p"), { className: "info", textContent: `${seconds.toFixed(1)} сек · ${who} · ${req.text.replace(/\s+/g, " ")}` });
   li.append(play, canvas, dl, info);
