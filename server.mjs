@@ -5,7 +5,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MAX_UPLOAD, access, decode, handle } from "./lib/core.mjs";
-import { PUBLIC_UPLOAD } from "./lib/quota.mjs";
+import { PUBLIC_UPLOAD, take } from "./lib/quota.mjs";
+import { PACKS, accountOf, order, paymentsOn, settle, spendOne } from "./lib/pay.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const pub = join(root, "public");
@@ -26,15 +27,54 @@ const types = {
 
 const safeDecode = (p) => { try { return decodeURIComponent(p); } catch { return "404"; } };
 
+const site = (env.RENDER_EXTERNAL_URL || `http://localhost:${port}`).replace(/\/$/, "");
+const ipOf = (req) => String(req.headers["cf-connecting-ip"] || String(req.headers["x-forwarded-for"] || "").split(",")[0] || req.socket.remoteAddress).trim();
+const send = (res, status, data) => res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(data));
+
+// Багц худалдааны хүсэлтүүд
+async function shop(req, res, url) {
+  const on = paymentsOn(env), code = decode(req.headers["x-access-code"]);
+  try {
+    if (url.pathname === "/api/packs") {
+      if (!on) return send(res, 200, { on: false });
+      const mine = await accountOf(code, env);
+      return send(res, 200, { on: true, packs: PACKS, left: mine ? mine.left : null });
+    }
+    if (!on) return send(res, 404, { error: "Багц худалдаа нээгдээгүй байна." });
+    if (url.pathname === "/api/qpay/callback") {
+      await settle(url.searchParams.get("no"), env).catch((e) => console.error("callback", e.message));
+      return res.writeHead(200, { "Content-Type": "text/plain" }).end("SUCCESS");
+    }
+    if (url.pathname === "/api/order" && req.method === "GET") return send(res, 200, await settle(url.searchParams.get("no"), env));
+    if (url.pathname === "/api/order" && req.method === "POST" && /^application\/json/i.test(req.headers["content-type"] || "")) {
+      let raw = "";
+      for await (const c of req) { raw += c; if (raw.length > 1000) return send(res, 413, { error: "Хүсэлт хэт том байна." }); }
+      let body; try { body = JSON.parse(raw); } catch { body = {}; }
+      if (typeof take("order", ipOf(req)) === "string") return send(res, 429, { error: "Хэт олон захиалга үүсгэлээ. Маргааш дахин оролдоно уу." });
+      return send(res, 200, await order(body?.pack, code, env, site));
+    }
+    return send(res, 405, { error: "Хүсэлт буруу байна." });
+  } catch (e) {
+    if (!e.status) console.error(e);
+    return send(res, e.status || 500, { error: e.status ? e.message : "Серверт алдаа гарлаа. Дахин оролдоно уу." });
+  }
+}
+
 createServer(async (req, res) => {
-  const path = new URL(req.url, "http://localhost").pathname;
+  const url = new URL(req.url, "http://localhost"), path = url.pathname;
+  if (/^\/api\/(packs|order|qpay\/callback)$/.test(path)) return shop(req, res, url);
   const api = path.match(/^\/api\/(speak|write|voices|transcribe)$/);
   if (api) {
     const chunks = [];
+    let pay = null;
+    if (paymentsOn(env)) {
+      try { pay = { account: await accountOf(decode(req.headers["x-access-code"]), env), spend: (id) => spendOne(id, env) }; }
+      catch (e) { req.resume(); return send(res, e.status || 500, { error: e.message }); }
+    }
     // Кодгүй хүний том файлыг санах ойд хадгалахгүй; handle 401 буцаана.
     const upload = api[1] === "transcribe";
     let keep = true, max = upload ? MAX_UPLOAD : 100_000;
-    if (upload) { try { if (access(decode(req.headers["x-access-code"]), env, !online) === "guest") max = PUBLIC_UPLOAD; } catch { keep = false; } }
+    if (upload && !pay?.account) { try { if (access(decode(req.headers["x-access-code"]), env, !online) === "guest") max = PUBLIC_UPLOAD; } catch { keep = false; } }
     let size = 0;
     for await (const c of req) {
       size += c.length;
@@ -49,7 +89,7 @@ createServer(async (req, res) => {
       headers: Object.entries(req.headers).filter(([, v]) => typeof v === "string"),
       body: req.method === "POST" ? Buffer.concat(chunks) : undefined,
     });
-    const out = await handle(api[1], request, env, !online, String(req.headers["cf-connecting-ip"] || String(req.headers["x-forwarded-for"] || "").split(",")[0] || req.socket.remoteAddress).trim());
+    const out = await handle(api[1], request, env, !online, ipOf(req), pay);
     res.writeHead(out.status, Object.fromEntries(out.headers));
     return res.end(Buffer.from(await out.arrayBuffer()));
   }

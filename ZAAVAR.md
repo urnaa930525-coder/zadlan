@@ -31,3 +31,8 @@ Google AI Studio дээр зардлын хязгаар бас тавиарай.
 ## 4. Нүүр хуудсанд жишээ дуу тавих
 Студид үүсгэсэн MP3-аа `public/samples` хавтсанд яг ийм нэрээр хуулна: `buidan.mp3`, `kafe.mp3`, `surgalt.mp3`.
 Файл байвал "Сонсох" товч өөрөө гарна. Байхгүй бол жишээ нь студид нээгдэнэ.
+
+## 5. QPay-ээр багц зарах
+- Багцын үнэ, эрхийн тоо: `lib/pay.mjs` дээрх `PACKS`. Үнэгүй хязгаар: `lib/quota.mjs`.
+- Render-ийн Environment хэсэгт `DATABASE_URL`, `QPAY_CLIENT_ID`, `QPAY_CLIENT_SECRET`, `QPAY_INVOICE_CODE` оруулна. Бүгд бэлэн болмогц `PAYMENTS` = `on`.
+- Худалдааг түр хаах бол `PAYMENTS` = `off`.

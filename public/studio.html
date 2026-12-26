@@ -11,6 +11,8 @@
 <header class="top">
   <a class="brand" href="/">Зарлан</a>
   <p>Студи</p>
+  <span id="left" class="left" role="status" hidden></span>
+  <button id="buyBtn" class="btn ghost small" type="button" hidden>Багц авах</button>
   <button id="codeBtn" class="link" type="button">Хандах код</button>
 </header>
 
@@ -171,9 +173,35 @@
   </form>
 </dialog>
 
+<dialog id="buyDlg" aria-labelledby="buyH">
+  <div id="buyPick" class="buy">
+    <h2 id="buyH">Багц авах</h2>
+    <p id="buyWhy" class="hint">Нэг эрхээр 600 хүртэл тэмдэгт уншуулна, эсвэл 15 хүртэл минутын нэг бичлэгийг текст, хадмал болгоно.</p>
+    <div id="packs" class="packs" role="radiogroup" aria-label="Багц"></div>
+    <p id="buyMsg" class="bad" role="alert"></p>
+    <div class="row"><button id="payBtn" class="btn main" type="button">QPay-ээр төлөх</button><button class="link" type="button" data-close>Болих</button></div>
+  </div>
+  <div id="buyPay" class="buy" hidden>
+    <h2 id="payH"></h2>
+    <p class="hint">Банкны аппаараа QR уншуулна уу. Утсаар орсон бол банкаа сонгоно.</p>
+    <img id="qr" alt="QPay QR код" width="220" height="220">
+    <div id="banks" class="banks"></div>
+    <p id="payState" role="status">Төлбөр хүлээж байна…</p>
+    <button class="link" type="button" data-close>Хаах</button>
+  </div>
+  <div id="buyDone" class="buy" hidden>
+    <h2>Төлбөр орлоо</h2>
+    <p id="doneMsg"></p>
+    <p class="code" id="doneCode"></p>
+    <p class="hint">Энэ кодоо хадгалаарай. Өөр утас, компьютер дээр "Хандах код" хэсэгт оруулбал эрх чинь гарна. Кодоо алдвал сэргээх боломжгүй.</p>
+    <div class="row"><button id="copyCode" class="btn main" type="button">Код хуулах</button><button class="link" type="button" data-close>Үргэлжлүүлэх</button></div>
+  </div>
+</dialog>
+
 <script src="/lame.js"></script>
 <script src="/app.js"></script>
 <script src="/listen.js"></script>
 <script src="/burn.js"></script>
+<script src="/buy.js"></script>
 </body>
 </html>

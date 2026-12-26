@@ -16,3 +16,14 @@ services:
       # on = кодгүй хүн өдөрт цөөн удаа үнэгүй ашиглана
       - key: PUBLIC_ACCESS
         sync: false
+      # Багц худалдаа: доорх бүгд байж PAYMENTS=on үед л нээгдэнэ
+      - key: PAYMENTS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: QPAY_CLIENT_ID
+        sync: false
+      - key: QPAY_CLIENT_SECRET
+        sync: false
+      - key: QPAY_INVOICE_CODE
+        sync: false

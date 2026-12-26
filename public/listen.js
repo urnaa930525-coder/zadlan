@@ -95,6 +95,7 @@ $("#listenBtn").addEventListener("click", async () => {
     sound ||= await soundOf(file, (n) => { btn.textContent = `Дууг салгаж байна… ${n}%`; });
     btn.textContent = "Сонсож байна…";
     heard = results[engine] = await (await api("transcribe", sound, { "x-engine": engine })).json();
+    if (typeof heard.left === "number") window.showLeft?.(heard.left);
     $("#heard").value = heard.text;
     cut();
     say("Бэлэн. Нэр, тоо, гадаад үгийг заавал шалгаарай.", false, "#fmsg");

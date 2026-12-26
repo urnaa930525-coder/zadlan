@@ -76,9 +76,13 @@ async function api(route, body, extra = {}) {
   } catch {
     throw new Error("Сервертэй холбогдож чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.");
   }
-  if (res.ok) return res;
+  if (res.ok) {
+    if (res.headers.has("x-left")) window.showLeft?.(Number(res.headers.get("x-left")));
+    return res;
+  }
   const err = await res.json().catch(() => ({}));
   if (res.status === 401) $("#codeDlg").showModal();
+  if (err.buy) window.openBuy?.(err.error);
   throw new Error(err.error || `Алдаа гарлаа (${res.status}). Дахин оролдоно уу.`);
 }
 
@@ -215,6 +219,7 @@ $("#codeDlg").addEventListener("close", () => {
   if ($("#codeDlg").returnValue === "ok") {
     store.set($("#codeInput").value.trim());
     loadVoices();
+    window.loadPacks?.();
   }
   $("#codeInput").value = "";
 });
