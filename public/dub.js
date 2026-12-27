@@ -156,7 +156,7 @@
   }
 
   async function mix(ready, duck) {
-    const base = await new OfflineAudioContext(2, 1, HZ).decodeAudioData(await src.arrayBuffer());
+    const base = await openSound(src, HZ, 2);
     const ctx = new OfflineAudioContext(2, base.length, HZ);
     const bed = ctx.createBufferSource(), gain = ctx.createGain();
     bed.buffer = base;

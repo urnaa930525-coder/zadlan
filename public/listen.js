@@ -1,5 +1,5 @@
 // Ярианаас текст болон хадмал. Нэг бичлэгийг нэг л удаа таниулна.
-const MAX_MIN = 15, MAX_FILE = 300e6, MAX_SEND = 20e6;
+const MAX_MIN = 15, MAX_FILE = 300e6;
 const PAGES = {
   "#text-bolgoh": { title: "Ярианаас текст", lead: "Бичлэгээ оруулбал ярьсан үгийг нь текст болгож өгнө.", go: "Текст болгох" },
   "#hadmal": { title: "Хадмал", lead: "Видеогоо оруулбал монгол хадмалыг цагтай нь тааруулж, видеон дээр чинь шууд наагаад MP4 болгож өгнө.", go: "Хадмал гаргах" },
@@ -58,31 +58,62 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 }
 
 // Видеог бүтнээр нь илгээхгүй: дууг нь салгаж, жижиг MP3 болгоно.
-async function soundOf(f, progress, maxMin = MAX_MIN) {
-  let sound;
+const NO_SOUND = "Энэ видеонд дуу алга. Яриатай видео оруулна уу.";
+// Файлын дууг задлана. Хөтөч өөрөө задалж чадахгүй бол Mediabunny-гоор үзнэ.
+async function openSound(f, rate, channels) {
+  const make = (len) => new OfflineAudioContext(channels, Math.max(1, len), rate);
+  try { return await make(1).decodeAudioData(await f.arrayBuffer()); } catch { /* доорх замаар */ }
+  const m = await import("/mediabunny.js");
+  const input = new m.Input({ source: new m.BlobSource(f), formats: m.ALL_FORMATS });
   try {
-    sound = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await f.arrayBuffer());
-  } catch {
-    if (f.size <= MAX_SEND && /^(audio|video)\//.test(f.type)) return f;
-    throw new Error("Энэ файлын дууг уншиж чадсангүй. MP4 эсвэл MP3 болгоод дахин оруулна уу.");
-  }
+    let track = null, length = 0;
+    try { track = await input.getPrimaryAudioTrack(); length = await input.computeDuration(); } catch {
+      throw new Error("Энэ файлыг уншиж чадсангүй. Гэмтээгүй MP4 эсвэл MOV оруулна уу.");
+    }
+    if (!track) throw new Error(NO_SOUND);
+    if (!(await track.canDecode())) throw new Error(`Энэ видеоны дууны форматыг (${await track.getCodec() || "танигдаагүй"}) хөтөч уншиж чадахгүй байна. CapCut-аас MP4 болгож гаргаад оруулна уу.`);
+    const ctx = make(Math.ceil(length * rate));
+    for await (const { buffer, timestamp } of new m.AudioBufferSink(track).buffers()) {
+      const node = ctx.createBufferSource();
+      node.buffer = buffer;
+      node.connect(ctx.destination);
+      node.start(Math.max(0, timestamp), Math.max(0, -timestamp));
+    }
+    return await ctx.startRendering();
+  } finally { input.dispose(); }
+}
+
+// Таниулах дуу: 16 кГц моно. Богино бол шахаагүй WAV, урт бол MP3.
+async function soundOf(f, progress, maxMin = MAX_MIN) {
+  const sound = await openSound(f, 16000, 1);
   if (sound.duration > maxMin * 60 + 1) throw new Error(`Бичлэг ${maxMin} минутаас урт байна. Хэсэгчилж оруулна уу.`);
+  if (sound.duration < 0.3) throw new Error(NO_SOUND);
   const tracks = Array.from({ length: sound.numberOfChannels }, (_, i) => sound.getChannelData(i));
-  const enc = new lamejs.Mp3Encoder(1, 16000, 48), parts = [], size = 16000 * 5;
-  for (let at = 0; at < sound.length; at += size) {
-    const pcm = new Int16Array(Math.min(size, sound.length - at));
-    for (let i = 0; i < pcm.length; i++) {
-      let v = 0;
-      for (const t of tracks) v += t[at + i];
-      pcm[i] = Math.max(-1, Math.min(1, v / tracks.length)) * 32767;
-    }
-    // lamejs нэг дуудлагад нэг фрэймээс ихийг авахдаа найдваргүй
-    for (let i = 0; i < pcm.length; i += 576) {
-      const out = enc.encodeBuffer(pcm.subarray(i, i + 576));
-      if (out.length) parts.push(new Uint8Array(out));
-    }
-    progress(Math.round((at / sound.length) * 100));
-    await new Promise((r) => setTimeout(r));
+  const pcm = new Int16Array(sound.length);
+  let top = 0;
+  for (let i = 0; i < pcm.length; i++) {
+    let v = 0;
+    for (const t of tracks) v += t[i];
+    v = Math.max(-1, Math.min(1, v / tracks.length));
+    if (Math.abs(v) > top) top = Math.abs(v);
+    pcm[i] = v * 32767;
+  }
+  if (top < 0.002) throw new Error("Энэ бичлэгийн дуу чимээгүй байна. Яриатай бичлэг оруулна уу.");
+  if (pcm.byteLength < 10e6) {
+    const head = new DataView(new ArrayBuffer(44)), put = (at, s) => [...s].forEach((c, i) => head.setUint8(at + i, c.charCodeAt(0)));
+    put(0, "RIFF"); head.setUint32(4, 36 + pcm.byteLength, true); put(8, "WAVEfmt ");
+    head.setUint32(16, 16, true); head.setUint16(20, 1, true); head.setUint16(22, 1, true);
+    head.setUint32(24, 16000, true); head.setUint32(28, 32000, true); head.setUint16(32, 2, true); head.setUint16(34, 16, true);
+    put(36, "data"); head.setUint32(40, pcm.byteLength, true);
+    progress(100);
+    return new Blob([head, pcm], { type: "audio/wav" });
+  }
+  const enc = new lamejs.Mp3Encoder(1, 16000, 48), parts = [];
+  // lamejs нэг дуудлагад нэг фрэймээс ихийг авахдаа найдваргүй
+  for (let i = 0; i < pcm.length; i += 576) {
+    const out = enc.encodeBuffer(pcm.subarray(i, i + 576));
+    if (out.length) parts.push(new Uint8Array(out));
+    if (i % 80640 === 0) { progress(Math.round((i / pcm.length) * 100)); await new Promise((r) => setTimeout(r)); }
   }
   const end = enc.flush();
   if (end.length) parts.push(new Uint8Array(end));
