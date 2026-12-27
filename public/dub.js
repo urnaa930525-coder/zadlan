@@ -2,14 +2,14 @@
 // Холилт, видео бүгд хэрэглэгчийн хөтөч дотор хийгдэнэ. Видеоны дүрсийг дахин шахахгүй, чанар хэвээр.
 {
   const MIN = 5, HZ = 48000;
-  let src = null, lines = [], cast = {}, takes = new Map(), url = "", stop = false;
+  let src = null, heard = null, to = "mn", lines = [], cast = {}, takes = new Map(), url = "", stop = false;
   const out = "#dubMsg";
 
   function pick(f) {
     if (!f || working) return;
     if (f.size > 200e6) return say("Файл 200 MB-аас том байна. Богиносгоод дахин оруулна уу.", true, "#dmsg");
     if (f.type.startsWith("audio/")) return say("Видео файл оруулна уу.", true, "#dmsg");
-    src = f; lines = []; cast = {}; takes = new Map(); clean();
+    src = f; heard = null; lines = []; cast = {}; takes = new Map(); clean();
     $("#dubName").textContent = f.name;
     $("#dubPick").textContent = "Өөр файл оруулах";
     $("#dubDrop").classList.add("has");
@@ -35,27 +35,39 @@
     let now = null;
     for (const w of words) {
       if (now && (w.who !== now.who || w.start - now.end > 0.8 || w.end - now.start > 9 || (/[.!?…。！？]$/.test(now.text) && now.end - now.start > 1.5))) now = null;
-      if (now) { now.text += ` ${w.text}`; now.end = w.end; } else list.push(now = { ...w });
+      if (now) { now.text += /[\u3040-\u30ff\u3400-\u9fff]$/.test(now.text) || /^[，。！？、]/.test(w.text) ? w.text : ` ${w.text}`; now.end = w.end; } else list.push(now = { ...w });
     }
     return list;
   }
-  const lock = (on) => { working = on; $("#dubFile").disabled = on; };
+  const lock = (on) => { working = on; $("#dubFile").disabled = $("#dubTo").disabled = on; };
+
+  // Хэлээ солиход бичлэгийг дахин сонсохгүй, зөвхөн дахин орчуулна.
+  $("#dubTo").addEventListener("change", () => {
+    if (!heard) return;
+    clean();
+    $("#dubVideo").pause();
+    $("#dubEdit").hidden = true; $("#dubListen").hidden = false;
+    say("Хэлээ сольсон тул дахин орчуулна.", false, "#dmsg"); say("", false, out);
+  });
 
   $("#dubListen").addEventListener("click", async () => {
     if (!src || working) return;
     lock(true);
     const btn = $("#dubListen");
     await busy(btn, "Дууг салгаж байна…", async () => {
-      const mp3 = await soundOf(src, (n) => { btn.textContent = `Дууг салгаж байна… ${n}%`; }, MIN);
-      btn.textContent = "Яриаг таньж байна…";
-      const heard = await (await api("transcribe", mp3, { "x-dub": "1" })).json();
-      const got = group(heard.words);
+      if (!heard) {
+        const mp3 = await soundOf(src, (n) => { btn.textContent = `Дууг салгаж байна… ${n}%`; }, MIN);
+        btn.textContent = "Яриаг таньж байна…";
+        heard = group((await (await api("transcribe", mp3, { "x-dub": "1" })).json()).words);
+      }
+      const got = heard, lang = picked("dubto");
       btn.textContent = "Орчуулж байна…";
-      const { lines: mn } = await (await api("translate", { lines: got.map((l, i) => ({ who: l.who, text: l.text, seconds: room(got, i) })) })).json();
+      const { lines: mn } = await (await api("translate", { to: lang, lines: got.map((l, i) => ({ who: l.who, text: l.text, seconds: room(got, i) })) })).json();
+      to = lang;
       lines = got.map((l, i) => ({ ...l, mn: mn[i] || "" }));
       if (!VOICES.length) await loadVoices();
       if (!VOICES.length) throw new Error("Хоолойн жагсаалт ачаалагдсангүй. Дахин оролдоно уу.");
-      [...new Set(lines.map((l) => l.who))].forEach((who, i) => { cast[who] = VOICES[i % VOICES.length][0]; });
+      [...new Set(lines.map((l) => l.who))].forEach((who, i) => { cast[who] ??= VOICES[i % VOICES.length][0]; });
       draw();
       $("#dubEdit").hidden = false; btn.hidden = true;
       sizes();
@@ -71,7 +83,7 @@
     const n = lines.reduce((s, l) => s + (takes.has(key(l)) ? 0 : l.mn.trim().length), 0);
     $("#dubCost").textContent = `Уншуулах шинэ текст ${n} тэмдэгт, ойролцоогоор ${Math.round((n / 1000) * 0.08 * 3616).toLocaleString("en-US")}₮ зардал гарна.`;
   }
-  const key = (l) => `${cast[l.who]}|${l.mn.trim()}`;
+  const key = (l) => `${to}|${cast[l.who]}|${l.mn.trim()}`;
   function draw() {
     const people = Object.keys(cast);
     $("#cast").replaceChildren(...people.map((who, i) => {
@@ -110,7 +122,7 @@
   async function take(l) {
     const k = key(l);
     if (!takes.has(k)) {
-      const { pcm, rate } = parseWav(await (await api("speak", { mode: "single", text: l.mn.trim(), voice: cast[l.who], tone: "natural" })).arrayBuffer());
+      const { pcm, rate } = parseWav(await (await api("speak", { mode: "single", text: l.mn.trim(), voice: cast[l.who], tone: "natural", lang: to })).arrayBuffer());
       let a = 0, b = pcm.length;
       while (a < b && Math.abs(pcm[a]) < 250) a++;
       while (b > a && Math.abs(pcm[b - 1]) < 250) b--;
@@ -232,7 +244,7 @@
         const blob = await join(sound);
         url = URL.createObjectURL(blob);
         $("#dubOut").src = url;
-        Object.assign($("#dubLink"), { href: url, download: `${src.name.replace(/\.[^.]+$/, "")}-mongol.mp4`, textContent: `Видео татах, ${(blob.size / 1e6).toFixed(1)} MB` });
+        Object.assign($("#dubLink"), { href: url, download: `${src.name.replace(/\.[^.]+$/, "")}-${to}.mp4`, textContent: `Видео татах, ${(blob.size / 1e6).toFixed(1)} MB` });
         $("#dubDone").hidden = false;
         say(long.length ? `Бэлэн боллоо. ${long.length} мөр хугацаандаа багтахгүй байна, улаанаар тэмдэглэсэн.` : "Бэлэн боллоо. Доор үзээрэй.", false, out);
         $("#dubDone").scrollIntoView({ block: "start", behavior: "smooth" });

@@ -165,7 +165,7 @@
 <main id="dubPage" class="filepage" hidden>
   <div>
     <h1>Дуу оруулах</h1>
-    <p class="hint">Гадаад видеоны яриаг таньж, монголоор орчуулаад, хүн бүрт өөр хоолойгоор дуу оруулна.</p>
+    <p class="hint">Видеоны яриаг таньж, сонгосон хэл рүү чинь орчуулаад, хүн бүрт өөр хоолойгоор дуу оруулна.</p>
   </div>
   <label class="drop" id="dubDrop">
     <input type="file" id="dubFile" accept="video/*">
@@ -174,6 +174,13 @@
     <b class="btn main" id="dubPick">Файл оруулах</b>
     <span>MP4, MOV. 5 минут, 200 MB хүртэл. Өөрийн эсвэл зөвшөөрөлтэй видеогоо л оруулаарай.</span>
   </label>
+  <fieldset class="seg" id="dubTo">
+    <legend>Аль хэл рүү орчуулах вэ?</legend>
+    <label><input type="radio" name="dubto" value="mn" checked><span>Монгол</span></label>
+    <label><input type="radio" name="dubto" value="en"><span>Англи</span></label>
+    <label><input type="radio" name="dubto" value="zh"><span>Хятад</span></label>
+    <label><input type="radio" name="dubto" value="ko"><span>Солонгос</span></label>
+  </fieldset>
   <button class="btn main big" id="dubListen" type="button" disabled>Сонсож, орчуулах</button>
   <p id="dmsg" role="status" aria-live="polite"></p>
   <section id="dubEdit" hidden>
@@ -188,7 +195,7 @@
         <label><input type="radio" name="duck" value="0.12" checked><span>Сул сонсогдоно</span></label>
         <label><input type="radio" name="duck" value="0.3"><span>Дунд зэрэг</span></label>
       </fieldset>
-      <div class="row"><button class="btn main big" id="dubMake" type="button">Монгол дуу оруулах</button><button class="link" id="dubStop" type="button" hidden>Болих</button></div>
+      <div class="row"><button class="btn main big" id="dubMake" type="button">Дуу оруулах</button><button class="link" id="dubStop" type="button" hidden>Болих</button></div>
       <p id="dubMsg" role="status" aria-live="polite"></p>
     </div>
   </section>
