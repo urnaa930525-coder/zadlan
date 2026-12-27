@@ -167,3 +167,25 @@ h1 { margin: 0 0 6px; font: 400 clamp(30px, 3.6vw, 44px)/1.15 var(--display); }
 .banks a { color: var(--ink); padding: 11px 12px; border: 1px solid var(--line); border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; }
 .code { padding: 14px; background: var(--board); border-radius: 2px; font-weight: 600; font-size: 15px; text-align: center; overflow-wrap: anywhere; user-select: all; }
 @media (max-width: 860px) { .banks { display: grid; } .top { flex-wrap: wrap; gap: 8px 14px; } }
+
+#dubEdit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+#dubEdit h2 { font-size: 21px; margin-bottom: 10px; }
+#cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
+#cast label { display: grid; gap: 4px; font-weight: 500; font-size: 15px; }
+#cast select { font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--card); color: var(--ink); width: 100%; }
+#dubLines { list-style: none; max-height: 60vh; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#dubLines li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 12px 8px 12px 0; }
+#dubLines li + li { border-top: 1px solid var(--line); }
+#dubLines li > div:first-child { display: grid; align-content: start; justify-items: start; color: var(--soft); font-size: 13px; }
+#dubLines .link { padding: 3px 0; font-variant-numeric: tabular-nums; }
+#dubLines textarea { width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--card); resize: none; overflow: hidden; }
+#dubLines .bad, #dmsg.bad, #dubMsg.bad { color: var(--bad); font-weight: 600; }
+#dmsg:empty, #dubMsg:empty { display: none; }
+#dubDone { display: grid; gap: 14px; scroll-margin-top: 16px; }
+#dubDone video { width: 100%; max-height: 72vh; background: #2b0e17; border-radius: 3px; }
+#dubDone a { text-decoration: none; }
+@media (max-width: 860px) {
+  #dubEdit { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #dubLines { max-height: none; }
+  .tabs { overflow-x: auto; justify-content: start; }
+}

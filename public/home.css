@@ -31,7 +31,7 @@ h1 { font-family: "Pacifico", cursive; font-weight: 400; font-size: clamp(46px, 
 .btn.line:hover { background: #fff; color: var(--wine); }
 
 main section { padding: clamp(44px, 6vw, 80px) max(clamp(16px, 4vw, 56px), (100vw - 1160px) / 2) 0; scroll-margin-top: 0; }
-.jobs { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.jobs { margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .jobs a { display: block; height: 100%; padding: 22px 24px 26px; background: var(--blush); text-decoration: none; }
 .jobs a:hover { background: var(--wine); color: #fff; }
 .jobs h3 { font: 400 clamp(20px, 1.7vw, 24px)/1.5 "Pacifico", cursive; color: var(--wine); }
@@ -60,7 +60,7 @@ main .how { margin-top: clamp(44px, 6vw, 80px); background: var(--wine); color: 
 footer { padding: 24px max(clamp(16px, 4vw, 56px), (100vw - 1160px) / 2); color: var(--soft); font-size: 14px; }
 
 @media (min-width: 761px) { .lead { justify-self: start; width: 66%; } }
-@media (max-width: 1000px) { .names { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .names { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .jobs { grid-template-columns: minmax(0, 1fr); }
   .names { grid-template-columns: repeat(2, minmax(0, 1fr)); }

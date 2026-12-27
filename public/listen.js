@@ -8,12 +8,15 @@ let page = null, file = null, sound = null, heard = null, results = {}, engine =
 
 function route() {
   page = PAGES[location.hash] || null;
-  $("#speakPage").hidden = Boolean(page);
+  const dub = location.hash === "#duu-oruulah";
+  $("#dubPage").hidden = !dub;
+  if (!dub) $("#dubPage").querySelectorAll("video").forEach((v) => v.pause());
+  $("#speakPage").hidden = Boolean(page) || dub;
   $("#filePage").hidden = !page;
   for (const a of document.querySelectorAll(".tabs a")) {
-    if (a.hash === (page ? location.hash : "#yaria")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.hash === (page || dub ? location.hash : "#yaria")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  if (!page) { $("#video").pause(); refresh(); return; }
+  if (!page) { $("#video").pause(); if (dub) playing?.pause(); else refresh(); return; }
   playing?.pause();
   $("#fileTitle").textContent = page.title;
   $("#fileLead").textContent = page.lead;
@@ -55,7 +58,7 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 }
 
 // Видеог бүтнээр нь илгээхгүй: дууг нь салгаж, жижиг MP3 болгоно.
-async function soundOf(f, progress) {
+async function soundOf(f, progress, maxMin = MAX_MIN) {
   let sound;
   try {
     sound = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await f.arrayBuffer());
@@ -63,7 +66,7 @@ async function soundOf(f, progress) {
     if (f.size <= MAX_SEND && /^(audio|video)\//.test(f.type)) return f;
     throw new Error("Энэ файлын дууг уншиж чадсангүй. MP4 эсвэл MP3 болгоод дахин оруулна уу.");
   }
-  if (sound.duration > MAX_MIN * 60 + 1) throw new Error(`Бичлэг ${MAX_MIN} минутаас урт байна. Хэсэгчилж оруулна уу.`);
+  if (sound.duration > maxMin * 60 + 1) throw new Error(`Бичлэг ${maxMin} минутаас урт байна. Хэсэгчилж оруулна уу.`);
   const tracks = Array.from({ length: sound.numberOfChannels }, (_, i) => sound.getChannelData(i));
   const enc = new lamejs.Mp3Encoder(1, 16000, 48), parts = [], size = 16000 * 5;
   for (let at = 0; at < sound.length; at += size) {

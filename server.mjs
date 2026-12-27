@@ -21,7 +21,7 @@ if (existsSync(join(root, ".env"))) {
 const online = Boolean(env.RENDER);
 const port = Number(env.PORT) || 8787;
 const types = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8", ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".jpg": "image/jpeg",
 };
 
@@ -63,7 +63,7 @@ async function shop(req, res, url) {
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost"), path = url.pathname;
   if (/^\/api\/(packs|order|qpay\/callback)$/.test(path)) return shop(req, res, url);
-  const api = path.match(/^\/api\/(speak|write|voices|transcribe)$/);
+  const api = path.match(/^\/api\/(speak|write|voices|transcribe|translate)$/);
   if (api) {
     const chunks = [];
     let pay = null;

@@ -20,6 +20,7 @@
   <a href="#yaria">Текстээс яриа</a>
   <a href="#text-bolgoh">Ярианаас текст</a>
   <a href="#hadmal">Хадмал</a>
+  <a href="#duu-oruulah">Дуу оруулах</a>
 </nav>
 
 <main id="speakPage">
@@ -161,6 +162,43 @@
   </section>
 </main>
 
+<main id="dubPage" class="filepage" hidden>
+  <div>
+    <h1>Дуу оруулах</h1>
+    <p class="hint">Гадаад видеоны яриаг таньж, монголоор орчуулаад, хүн бүрт өөр хоолойгоор дуу оруулна.</p>
+  </div>
+  <label class="drop" id="dubDrop">
+    <input type="file" id="dubFile" accept="video/*">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V8M14 18L24 8l10 10M7 30v10h34V30"/></svg>
+    <strong id="dubName">Видео файл</strong>
+    <b class="btn main" id="dubPick">Файл оруулах</b>
+    <span>MP4, MOV. 5 минут, 200 MB хүртэл. Өөрийн эсвэл зөвшөөрөлтэй видеогоо л оруулаарай.</span>
+  </label>
+  <button class="btn main big" id="dubListen" type="button" disabled>Сонсож, орчуулах</button>
+  <p id="dmsg" role="status" aria-live="polite"></p>
+  <section id="dubEdit" hidden>
+    <div class="player"><video id="dubVideo" controls playsinline></video></div>
+    <div class="cues">
+      <div><h2>Хэн ямар хоолойтой вэ?</h2><div id="cast"></div></div>
+      <ol id="dubLines"></ol>
+      <p class="hint" id="dubCost"></p>
+      <fieldset class="seg">
+        <legend>Ярианы үеийн эх дуу</legend>
+        <label><input type="radio" name="duck" value="0"><span>Хаах</span></label>
+        <label><input type="radio" name="duck" value="0.12" checked><span>Сул сонсогдоно</span></label>
+        <label><input type="radio" name="duck" value="0.3"><span>Дунд зэрэг</span></label>
+      </fieldset>
+      <div class="row"><button class="btn main big" id="dubMake" type="button">Монгол дуу оруулах</button><button class="link" id="dubStop" type="button" hidden>Болих</button></div>
+      <p id="dubMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="dubDone" hidden>
+    <h2>Бэлэн видео</h2>
+    <video id="dubOut" controls playsinline></video>
+    <div class="row"><a class="btn main" id="dubLink">Видео татах</a></div>
+  </section>
+</main>
+
 <footer>Дуу хоолой, текстийг хиймэл оюун гаргадаг. Нийтлэхээсээ өмнө заавал шалгаарай.</footer>
 
 <dialog id="codeDlg">
@@ -204,6 +242,7 @@
 <script src="/app.js"></script>
 <script src="/listen.js"></script>
 <script src="/burn.js"></script>
+<script src="/dub.js"></script>
 <script src="/buy.js"></script>
 </body>
 </html>
