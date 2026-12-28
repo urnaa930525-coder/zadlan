@@ -171,7 +171,7 @@
     }
   }
 
-  async function mix(ready, duck, top) {
+  async function mix(ready, duck, top, open) {
     const base = await openSound(src, HZ, 2);
     // Эхлээд мөр бүрийг хаана, ямар хурдаар тавихаа тооцно. Сүүлийн үг тасрахгүй.
     let free = 0;
@@ -190,7 +190,7 @@
     const bed = ctx.createBufferSource(), gain = ctx.createGain();
     bed.buffer = base;
     bed.connect(gain).connect(ctx.destination);
-    gain.gain.setValueAtTime(1, 0);
+    gain.gain.setValueAtTime(open ? 1 : 0, 0);
     bed.start();
     put.forEach(({ at, y, rate }) => {
       const buf = ctx.createBuffer(1, y.length, rate), node = ctx.createBufferSource();
@@ -202,7 +202,7 @@
     // Ойрхон яриануудын хооронд эх дууг савлуулахгүй нэгтгэнэ.
     const flat = [];
     for (const s of spans) { const p = flat.at(-1); if (p && s[0] - p[1] < 0.6) p[1] = Math.max(p[1], s[1]); else flat.push(s); }
-    for (const [a, b] of flat) {
+    if (open) for (const [a, b] of flat) {
       gain.gain.setValueAtTime(1, Math.max(0, a - 0.15)); gain.gain.linearRampToValueAtTime(duck, Math.max(0.01, a));
       gain.gain.setValueAtTime(duck, b); gain.gain.linearRampToValueAtTime(1, b + 0.3);
     }
@@ -239,6 +239,8 @@
     } finally { input.dispose(); }
   }
 
+  $("#origSound").addEventListener("change", () => { $("#duckBox").hidden = picked("orig") === "0"; });
+
   $("#dubStop").addEventListener("click", () => { stop = true; });
   $("#dubMake").addEventListener("click", async () => {
     if (!src || working) return;
@@ -266,7 +268,7 @@
       $("#dubStop").hidden = true;
       btn.textContent = "Нэгтгэж байна…";
       try {
-        const { sound, long, extra } = await mix(list, Number(picked("duck")), Number(picked("pace")));
+        const { sound, long, extra } = await mix(list, Number(picked("duck")), Number(picked("pace")), picked("orig") === "1");
         [...$("#dubLines").children].forEach((li, i) => { li.querySelector(".bad").hidden = !long.includes(i); });
         const blob = await join(sound, extra);
         url = URL.createObjectURL(blob);
