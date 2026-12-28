@@ -1,6 +1,15 @@
 const MAX = 600;
 let VOICES = [];
 const FACES = { female: ["e1", "e2", "e3"], male: ["r1", "r2", "r3"] };
+// Хоолой бүр нэр, тайлбар, зурагтайгаа үргэлж хамт байна. Нүүр хуудастай ижил.
+const KNOWN = {
+  "tuya": ["Туяа", "тайван, өгүүлэгч", "e1"],
+  "ariunaa": ["Ариунаа", "итгэл төрүүлэм", "e2"],
+  "namuundelger": ["Намуундэлгэр", "чөлөөтэй, залуу", "e3"],
+  "sokoo": ["Сокоо", "илэрхийлэлтэй", "r1"],
+  "bilguun": ["Билгүүн", "тайван", "r2"],
+  "tsering penpa": ["Цэрин Пэнпа", "", "r3"],
+};
 const TONES = [["natural", "Байгалийн"], ["warm", "Дулаан"], ["excited", "Эрч хүчтэй"], ["calm", "Тайван"], ["playful", "Хөгжилтэй"], ["whisper", "Шивнэсэн"]];
 const SAMPLE_DIALOGUE = "1: Чи энэ буйданг хаанаас авсан юм бэ?\n2: Нууц шүү. Хагас үнээр нь авчихсан.\n1: Юу? Надад яагаад хэлээгүй юм бэ!";
 
@@ -245,9 +254,11 @@ async function loadVoices() {
   try {
     const { voices } = await (await api("voices", {})).json();
     const seen = { female: 0, male: 0 };
-    VOICES = voices.map((v) => {
-      const list = FACES[v.gender];
+    const order = Object.keys(KNOWN), at = (v) => { const i = order.indexOf(v.name.toLowerCase()); return i < 0 ? 99 : i; };
+    VOICES = [...voices].sort((a, b) => at(a) - at(b)).map((v) => {
+      const list = FACES[v.gender], known = KNOWN[v.name.toLowerCase()];
       const sex = { female: "эмэгтэй", male: "эрэгтэй" }[v.gender] || "";
+      if (known) return [v.id, known[0], [sex, known[1]].filter(Boolean).join(", "), known[2]];
       return [v.id, v.name, [sex, v.note].filter(Boolean).join(", "), list && list[seen[v.gender]++ % list.length]];
     });
     const has = (id) => VOICES.some((v) => v[0] === id);

@@ -55,9 +55,9 @@ input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px
 .meta .over { color: var(--bad); font-weight: 700; }
 
 .controls { display: grid; gap: 20px; }
-.voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(134px, 1fr)); gap: 8px; }
 .voices label, .voices span { height: 100%; }
-.voices span { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: var(--card); font-weight: 600; }
+.voices span { display: block; font-size: 15px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: var(--card); font-weight: 600; }
 .voices img { display: block; width: calc(100% + 24px); aspect-ratio: 1; object-fit: cover; object-position: top; margin: -10px -12px 10px; border-radius: 1px 1px 0 0; }
 .voices small { display: block; font-weight: 400; font-size: 13px; color: var(--soft); }
 .voices input:checked + span small { color: #ecd9df; }

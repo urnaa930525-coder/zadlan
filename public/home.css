@@ -52,7 +52,7 @@ main .how { margin-top: clamp(44px, 6vw, 80px); background: var(--wine); color: 
 .how h3 { font: 400 24px/1.5 "Pacifico", cursive; }
 .how li p { color: #f0dfe4; margin: 4px auto 0; max-width: 340px; }
 #hooloi h2 { text-align: center; }
-.names { margin-top: 30px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 12px; text-align: center; }
+.names { margin-top: 30px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 12px; text-align: center; }
 .names img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .names h3 { font: 400 clamp(18px, 1.5vw, 21px)/1.5 "Pacifico", cursive; color: var(--wine); margin-top: 12px; }
 .names p { color: var(--soft); font-size: 14px; }
