@@ -32,6 +32,12 @@
       if (!on) return;
       $("#packs").replaceChildren();
       options($("#packs"), "pack", d.packs.map((p) => [p.id, `${p.uses} эрх`, `${money(p.price)}, нэг нь ${money(Math.round(p.price / p.uses))}`]), "m");
+      const want = new URLSearchParams(location.search).get("bagts");
+      if (want) {
+        history.replaceState(null, "", location.pathname + location.hash);
+        const pick = document.querySelector(`input[name="pack"][value="${CSS.escape(want)}"]`);
+        if (pick) { pick.checked = true; window.openBuy(); }
+      }
       if (d.left === null) $("#left").hidden = true; else window.showLeft(d.left);
     } catch { $("#buyBtn").hidden = true; }
   };

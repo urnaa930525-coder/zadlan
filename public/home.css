@@ -55,9 +55,20 @@ main .how { margin-top: clamp(48px, 6vw, 84px); background: var(--wine); color: 
 .names img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 .names h3 { font-size: 18px; margin-top: 12px; }
 .names p { color: var(--soft); font-size: 14px; line-height: 1.45; }
+.packs { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 6px; }
+.packs li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; justify-items: start; padding: 26px 24px 28px; }
+.packs li + li { border-left: 1px solid var(--line); }
+.packs .price { font: 600 clamp(28px, 2.7vw, 38px)/1.15 var(--display); letter-spacing: -.02em; color: var(--wine); }
+.packs .btn { margin-top: 10px; padding: 10px 20px; }
+.packs .btn.line { background: none; color: var(--wine); }
+.packs .btn.line:hover { background: var(--wine); color: #fff; }
+.packs .buy:not([href]) { background: var(--sky); border-color: var(--sky); color: var(--soft); cursor: default; }
+.use { margin-top: 28px; }
+.use ul { margin-top: 10px; display: grid; gap: 6px; }
 .end { margin-top: clamp(48px, 6vw, 84px); background: var(--sky); padding-bottom: clamp(48px, 6vw, 84px) !important; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
 footer { padding: 24px var(--edge); color: var(--soft); font-size: 14px; }
 
+@media (min-width: 761px) and (max-width: 1000px) { .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .packs li:nth-child(3) { border-left: 0; } .packs li:nth-child(n+3) { border-top: 1px solid var(--line); } }
 @media (max-width: 1000px) { .names { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   nav { gap: 14px; padding-block: 16px; }
@@ -71,6 +82,9 @@ footer { padding: 24px var(--edge); color: var(--soft); font-size: 14px; }
   .jobs { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .jobs a { padding: 20px 22px 22px; }
   .names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .packs { grid-template-columns: minmax(0, 1fr); }
+  .packs li { padding: 20px 22px 24px; gap: 6px; }
+  .packs li + li { border-left: 0; border-top: 1px solid var(--line); }
   .ads li { grid-template-columns: minmax(0, 1fr); }
   .ads button { justify-self: start; }
   .how ol { grid-template-columns: minmax(0, 1fr); }

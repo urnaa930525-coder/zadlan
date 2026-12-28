@@ -47,3 +47,13 @@ for (const li of document.querySelectorAll(".ads li")) {
     location.href = "/studio.html";
   });
 }
+
+// Худалдаа нээлттэй үед л багцын товч идэвхжинэ. Үнийг серверээс авна.
+fetch("/api/packs").then((r) => r.json()).then((d) => {
+  if (!d.on) return;
+  for (const a of document.querySelectorAll(".packs .buy")) {
+    if (!d.packs.some((p) => p.id === a.dataset.pack)) continue;
+    a.href = `/studio.html?bagts=${a.dataset.pack}`;
+    a.textContent = "Багц авах";
+  }
+}).catch(() => {});

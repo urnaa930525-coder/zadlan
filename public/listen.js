@@ -99,7 +99,7 @@ async function soundOf(f, progress, maxMin = MAX_MIN) {
     pcm[i] = v * 32767;
   }
   if (top < 0.002) throw new Error("Энэ бичлэгийн дуу чимээгүй байна. Яриатай бичлэг оруулна уу.");
-  if (pcm.byteLength < 10e6) {
+  if (pcm.byteLength < 2.9e6) {
     const head = new DataView(new ArrayBuffer(44)), put = (at, s) => [...s].forEach((c, i) => head.setUint8(at + i, c.charCodeAt(0)));
     put(0, "RIFF"); head.setUint32(4, 36 + pcm.byteLength, true); put(8, "WAVEfmt ");
     head.setUint32(16, 16, true); head.setUint16(20, 1, true); head.setUint16(22, 1, true);
