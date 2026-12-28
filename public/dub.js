@@ -171,7 +171,7 @@
     }
   }
 
-  async function mix(ready, duck) {
+  async function mix(ready, duck, top) {
     const base = await openSound(src, HZ, 2);
     // Эхлээд мөр бүрийг хаана, ямар хурдаар тавихаа тооцно. Сүүлийн үг тасрахгүй.
     let free = 0;
@@ -179,8 +179,8 @@
       const at = Math.max(l.start, free), full = t.pcm.length / t.rate;
       const until = ready[n + 1]?.l.start ?? base.duration - 0.1;
       const need = full / Math.max(0.3, until - at - 0.05);
-      const y = faster(Float32Array.from(t.pcm, (v) => v / 32768), Math.min(1.3, need));
-      if (need > 1.5) long.push(i);
+      const y = faster(Float32Array.from(t.pcm, (v) => v / 32768), Math.min(top, need));
+      if (need > top + 0.2) long.push(i);
       free = at + y.length / t.rate + 0.05;
       spans.push([l.start, Math.max(l.end, free)]);
       return { at, y, rate: t.rate };
@@ -266,7 +266,7 @@
       $("#dubStop").hidden = true;
       btn.textContent = "Нэгтгэж байна…";
       try {
-        const { sound, long, extra } = await mix(list, Number(picked("duck")));
+        const { sound, long, extra } = await mix(list, Number(picked("duck")), Number(picked("pace")));
         [...$("#dubLines").children].forEach((li, i) => { li.querySelector(".bad").hidden = !long.includes(i); });
         const blob = await join(sound, extra);
         url = URL.createObjectURL(blob);
