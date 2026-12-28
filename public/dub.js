@@ -71,12 +71,13 @@
       draw();
       $("#dubEdit").hidden = false; btn.hidden = true;
       sizes();
-      say("Орчуулга бэлэн. Хүн бүрт хоолой сонгож, үгээ шалгаад доорх товчийг дарна уу.", false, "#dmsg");
+      const n = new Set(lines.map((l) => l.who)).size;
+      say(`Орчуулга бэлэн. Видеонд ${n} хүн ярьсан. Хоолойгоо сонгож, үгээ шалгаад доорх товчийг дарна уу.`, false, "#dmsg");
     }, "#dmsg");
     lock(false);
   });
   // Дараагийн яриа эхлэх хүртэл хэдэн секунд зайтай вэ
-  const room = (list, i) => Math.max(0.6, Math.min((list[i + 1]?.start ?? list[i].end + 1.5) - 0.08, list[i].end + 1.5) - list[i].start);
+  const room = (list, i) => Math.max(0.6, Math.min((list[i + 1]?.start ?? ($("#dubVideo").duration || list[i].end + 1.5)) - 0.08, list[i].end + 1.5) - list[i].start);
 
   function sizes() { for (const t of document.querySelectorAll("#dubLines textarea")) { t.style.height = "auto"; t.style.height = `${t.scrollHeight + 2}px`; } }
   function cost() {
@@ -90,11 +91,17 @@
       const label = document.createElement("label"), sel = document.createElement("select");
       for (const v of VOICES) sel.append(new Option(v[2] ? `${v[1]} (${v[2]})` : v[1], v[0], false, v[0] === cast[who]));
       sel.addEventListener("change", () => { cast[who] = sel.value; cost(); });
-      label.append(`${i + 1}-р хүн`, sel);
+      label.append(`${i + 1}-р хоолой`, sel);
       return label;
     }));
+    $("#castAdd").hidden = people.length >= 5;
     $("#dubLines").replaceChildren(...lines.map((l, i) => {
       const li = document.createElement("li"), side = document.createElement("div"), main = document.createElement("div");
+      const who = document.createElement("select");
+      people.forEach((p, n) => who.append(new Option(`${n + 1}-р хоолой`, p, false, p === l.who)));
+      who.setAttribute("aria-label", `${i + 1}-р мөрийг унших хоолой`);
+      who.disabled = people.length < 2;
+      who.addEventListener("change", () => { l.who = heard[i].who = who.value; cost(); });
       const at = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: clock(l.start) });
       at.setAttribute("aria-label", `${clock(l.start)}-аас тоглуулах`);
       at.addEventListener("click", () => { $("#dubVideo").currentTime = l.start; $("#dubVideo").play().catch(() => {}); });
@@ -110,13 +117,22 @@
       const box = Object.assign(document.createElement("textarea"), { rows: 1, value: l.mn, maxLength: 600 });
       box.setAttribute("aria-label", `${i + 1}-р мөрийн орчуулга`);
       box.addEventListener("input", () => { l.mn = box.value; sizes(); cost(); });
-      side.append(at, Object.assign(document.createElement("small"), { textContent: `${people.indexOf(l.who) + 1}-р хүн` }), ear);
-      main.append(Object.assign(document.createElement("p"), { className: "hint", textContent: l.text }), box, Object.assign(document.createElement("small"), { className: "bad", hidden: true, textContent: "Хугацаандаа багтахгүй байна. Текстээ богиносгоно уу." }));
+      side.append(at, who, ear);
+      main.append(Object.assign(document.createElement("p"), { className: "hint", textContent: l.text }), box, Object.assign(document.createElement("small"), { className: "bad", hidden: true, textContent: "Зурагнаасаа хоцорч уншина. Богиносговол илүү таарна." }));
       li.append(side, main);
       return li;
     }));
     cost();
   }
+
+  // Нэг хүн ярьсан ч мөрүүдийг өөр өөр хоолойгоор уншуулж болно.
+  $("#castAdd").addEventListener("click", () => {
+    if (working) return;
+    const used = Object.values(cast);
+    cast[`extra_${used.length}`] = (VOICES.find((v) => !used.includes(v[0])) || VOICES[0])[0];
+    draw(); sizes();
+    say("Хоолой нэмлээ. Одоо доорх мөр бүрийн хажуугаас аль хоолой уншихыг сонгоно уу.", false, "#dmsg");
+  });
 
   // Нэг текстийг нэг хоолойгоор нэг л удаа уншуулна: засаагүй мөр дахин зардал гаргахгүй.
   async function take(l) {
@@ -157,25 +173,31 @@
 
   async function mix(ready, duck) {
     const base = await openSound(src, HZ, 2);
-    const ctx = new OfflineAudioContext(2, base.length, HZ);
+    // Эхлээд мөр бүрийг хаана, ямар хурдаар тавихаа тооцно. Сүүлийн үг тасрахгүй.
+    let free = 0;
+    const long = [], spans = [], put = ready.map(({ l, t, i }, n) => {
+      const at = Math.max(l.start, free), full = t.pcm.length / t.rate;
+      const until = ready[n + 1]?.l.start ?? base.duration - 0.1;
+      const need = full / Math.max(0.3, until - at - 0.05);
+      const y = faster(Float32Array.from(t.pcm, (v) => v / 32768), Math.min(1.3, need));
+      if (need > 1.5) long.push(i);
+      free = at + y.length / t.rate + 0.05;
+      spans.push([l.start, Math.max(l.end, free)]);
+      return { at, y, rate: t.rate };
+    });
+    const extra = Math.max(0, free + 0.25 - base.duration);
+    const ctx = new OfflineAudioContext(2, base.length + Math.ceil(extra * HZ), HZ);
     const bed = ctx.createBufferSource(), gain = ctx.createGain();
     bed.buffer = base;
     bed.connect(gain).connect(ctx.destination);
     gain.gain.setValueAtTime(1, 0);
     bed.start();
-    let free = 0;
-    const long = [], spans = [];
-    ready.forEach(({ l, t, i }) => {
-      const x = Float32Array.from(t.pcm, (v) => v / 32768), space = room(lines, i);
-      const need = x.length / t.rate / space, y = faster(x, Math.min(1.35, need));
-      if (need > 1.4) long.push(i);
-      const buf = ctx.createBuffer(1, y.length, t.rate), at = Math.max(l.start, free), node = ctx.createBufferSource();
+    put.forEach(({ at, y, rate }) => {
+      const buf = ctx.createBuffer(1, y.length, rate), node = ctx.createBufferSource();
       buf.copyToChannel(y, 0);
       node.buffer = buf;
       node.connect(ctx.destination);
       node.start(at);
-      free = at + buf.duration + 0.05;
-      spans.push([l.start, Math.max(l.end, free)]);
     });
     // Ойрхон яриануудын хооронд эх дууг савлуулахгүй нэгтгэнэ.
     const flat = [];
@@ -184,10 +206,10 @@
       gain.gain.setValueAtTime(1, Math.max(0, a - 0.15)); gain.gain.linearRampToValueAtTime(duck, Math.max(0.01, a));
       gain.gain.setValueAtTime(duck, b); gain.gain.linearRampToValueAtTime(1, b + 0.3);
     }
-    return { sound: await ctx.startRendering(), long };
+    return { sound: await ctx.startRendering(), long, extra };
   }
 
-  async function join(sound) {
+  async function join(sound, extra) {
     const m = await import("/mediabunny.js");
     const input = new m.Input({ source: new m.BlobSource(src), formats: m.ALL_FORMATS });
     try {
@@ -204,7 +226,12 @@
       await output.start();
       const meta = { decoderConfig: await track.getDecoderConfig() };
       await Promise.all([
-        (async () => { let first = true; for await (const p of new m.EncodedPacketSink(track).packets()) { await pic.add(p, first ? meta : undefined); first = false; } pic.close(); })(),
+        (async () => { let first = true; let held = null;
+          const push = async (p) => { await pic.add(p, first ? meta : undefined); first = false; };
+          for await (const p of new m.EncodedPacketSink(track).packets()) { if (held) await push(held); held = p; }
+          // Яриа видеоноос урт бол сүүлийн зургийг барьж байлгана.
+          if (held) await push(extra ? held.clone({ duration: held.duration + extra }) : held);
+          pic.close(); })(),
         (async () => { await aud.add(sound); aud.close(); })(),
       ]);
       await output.finalize();
@@ -239,14 +266,14 @@
       $("#dubStop").hidden = true;
       btn.textContent = "Нэгтгэж байна…";
       try {
-        const { sound, long } = await mix(list, Number(picked("duck")));
+        const { sound, long, extra } = await mix(list, Number(picked("duck")));
         [...$("#dubLines").children].forEach((li, i) => { li.querySelector(".bad").hidden = !long.includes(i); });
-        const blob = await join(sound);
+        const blob = await join(sound, extra);
         url = URL.createObjectURL(blob);
         $("#dubOut").src = url;
         Object.assign($("#dubLink"), { href: url, download: `${src.name.replace(/\.[^.]+$/, "")}-${to}.mp4`, textContent: `Видео татах, ${(blob.size / 1e6).toFixed(1)} MB` });
         $("#dubDone").hidden = false;
-        say(long.length ? `Бэлэн боллоо. ${long.length} мөр хугацаандаа багтахгүй байна, улаанаар тэмдэглэсэн.` : "Бэлэн боллоо. Доор үзээрэй.", false, out);
+        say(`Бэлэн боллоо.${extra > 0.05 ? ` Яриа урт тул видеоны төгсгөлийг ${extra.toFixed(1)} секунд сунгалаа.` : ""}${long.length ? ` ${long.length} мөр урт байна, улаанаар тэмдэглэсэн.` : " Доор үзээрэй."}`, false, out);
         $("#dubDone").scrollIntoView({ block: "start", behavior: "smooth" });
       } catch (e) {
         if (/[А-Яа-я]/.test(e.message)) throw e;

@@ -174,7 +174,7 @@ h1 { margin: 0 0 6px; font: 400 clamp(30px, 3.6vw, 44px)/1.15 var(--display); }
 #cast label { display: grid; gap: 4px; font-weight: 500; font-size: 15px; }
 #cast select { font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--card); color: var(--ink); width: 100%; }
 #dubLines { list-style: none; max-height: 60vh; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-#dubLines li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 12px 8px 12px 0; }
+#dubLines li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 12px 8px 12px 0; }
 #dubLines li + li { border-top: 1px solid var(--line); }
 #dubLines li > div:first-child { display: grid; align-content: start; justify-items: start; color: var(--soft); font-size: 13px; }
 #dubLines .link { padding: 3px 0; font-variant-numeric: tabular-nums; }
@@ -189,3 +189,6 @@ h1 { margin: 0 0 6px; font: 400 clamp(30px, 3.6vw, 44px)/1.15 var(--display); }
   #dubLines { max-height: none; }
   .tabs { overflow-x: auto; justify-content: start; }
 }
+#dubLines select { font: inherit; font-size: 14px; width: 100%; padding: 6px 4px; border: 1px solid var(--line); border-radius: 2px; background: var(--card); color: var(--ink); }
+#dubLines select:disabled { border-color: transparent; background: none; padding-left: 0; appearance: none; opacity: 1; color: var(--soft); }
+#castAdd { margin-top: 10px; }
