@@ -3,7 +3,7 @@ let VOICES = [];
 const FACES = { female: ["e1", "e2", "e3"], male: ["r1", "r2", "r3"] };
 // Хоолой бүр нэр, тайлбар, зурагтайгаа үргэлж хамт байна. Нүүр хуудастай ижил.
 const KNOWN = {
-  "tuya": ["Туяа", "тайван, өгүүлэгч", "e1"],
+  "tuya": ["Туяа", "тайван", "e1"],
   "ariunaa": ["Ариунаа", "итгэл төрүүлэм", "e2"],
   "namuundelger": ["Намуундэлгэр", "чөлөөтэй, залуу", "e3"],
   "sokoo": ["Сокоо", "илэрхийлэлтэй", "r1"],
@@ -66,7 +66,7 @@ $("#pasteBtn").addEventListener("click", async () => {
     if (!clip) return say("Хуулсан текст алга. Эхлээд текстээ хуулна уу.", true);
     text.value = clip;
     refresh();
-    say("Текст орлоо. Хоолойгоо сонгоод «Уншуулах» дарна уу.");
+    say("Текст орлоо. Хоолойгоо сонгоод «Уншуулах» товчийг дарна уу.");
   } catch {
     text.focus();
     say("Хөтөч зөвшөөрсөнгүй. Талбар дээр Ctrl+V дарж, утсан дээр удаан дараад «Paste» сонгоно уу.");
@@ -124,7 +124,7 @@ $("#briefForm").addEventListener("submit", (e) => {
     setMode("single");
     text.value = script;
     refresh();
-    say("Зохиол бэлэн. Засаад уншуулаарай.");
+    say("Текст бэлэн боллоо. Шалгаж засаад уншуулна уу.");
     text.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 });
@@ -139,7 +139,7 @@ $("#normBtn").addEventListener("click", () => busy($("#normBtn"), "Хөрвүү�
 
 $("#speakBtn").addEventListener("click", () => {
   const value = text.value.trim();
-  if (!value) { text.focus(); return say("Эхлээд уншуулах текстээ буулгана уу.", true); }
+  if (!value) { text.focus(); return say("Эхлээд уншуулах текстээ оруулна уу.", true); }
   if (value.length > MAX) return say(`Текст ${MAX} тэмдэгтээс хэтэрлээ. Богиносгоно уу.`, true);
   if (!picked("voice")) return say("Эхлээд хоолойгоо сонгоно уу.", true);
   const req = { mode, text: value, voice: picked("voice"), voice2: picked("voice2"), tone: picked("tone") };
@@ -200,7 +200,7 @@ function addTake(buf, req) {
   canvas.setAttribute("aria-hidden", "true");
   const dl = Object.assign(document.createElement("a"), { className: "btn ghost", href: url, download: `nextvoice-${no}.mp3`, textContent: "MP3 татах" });
   dl.style.cssText = "text-decoration:none;text-align:center";
-  const info = Object.assign(document.createElement("p"), { className: "info", textContent: `${seconds.toFixed(1)} сек · ${who} · ${req.text.replace(/\s+/g, " ")}` });
+  const info = Object.assign(document.createElement("p"), { className: "info", textContent: `${seconds.toFixed(1)} сек, ${who}: ${req.text.replace(/\s+/g, " ")}` });
   li.append(play, canvas, dl, info);
   $("#takesWrap").hidden = false;
   $("#takes").prepend(li);
@@ -257,7 +257,7 @@ async function loadVoices() {
     const order = Object.keys(KNOWN), at = (v) => { const i = order.indexOf(v.name.toLowerCase()); return i < 0 ? 99 : i; };
     VOICES = [...voices].sort((a, b) => at(a) - at(b)).map((v) => {
       const list = FACES[v.gender], known = KNOWN[v.name.toLowerCase()];
-      const sex = { female: "эмэгтэй", male: "эрэгтэй" }[v.gender] || "";
+      const sex = { female: "Эмэгтэй", male: "Эрэгтэй" }[v.gender] || "";
       if (known) return [v.id, known[0], [sex, known[1]].filter(Boolean).join(", "), known[2]];
       return [v.id, v.name, [sex, v.note].filter(Boolean).join(", "), list && list[seen[v.gender]++ % list.length]];
     });

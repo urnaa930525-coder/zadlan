@@ -47,7 +47,7 @@
     clean();
     $("#dubVideo").pause();
     $("#dubEdit").hidden = true; $("#dubListen").hidden = false;
-    say("Хэлээ сольсон тул дахин орчуулна.", false, "#dmsg"); say("", false, out);
+    say("Хэлээ сольсон тул «Яриаг орчуулах» товчийг дахин дарна уу.", false, "#dmsg"); say("", false, out);
   });
 
   $("#dubListen").addEventListener("click", async () => {
@@ -72,7 +72,7 @@
       $("#dubEdit").hidden = false; btn.hidden = true;
       sizes();
       const n = new Set(lines.map((l) => l.who)).size;
-      say(`Орчуулга бэлэн. Видеонд ${n} хүн ярьсан. Хоолойгоо сонгож, үгээ шалгаад доорх товчийг дарна уу.`, false, "#dmsg");
+      say(`Орчуулга бэлэн. Видеонд ${n} хүн ярьсан. Хоолойгоо сонгож, орчуулгаа шалгаад «Дуу оруулах» товчийг дарна уу.`, false, "#dmsg");
     }, "#dmsg");
     lock(false);
   });
@@ -131,7 +131,7 @@
     const used = Object.values(cast);
     cast[`extra_${used.length}`] = (VOICES.find((v) => !used.includes(v[0])) || VOICES[0])[0];
     draw(); sizes();
-    say("Хоолой нэмлээ. Одоо доорх мөр бүрийн хажуугаас аль хоолой уншихыг сонгоно уу.", false, "#dmsg");
+    say("Хоолой нэмлээ. Мөр бүрийг аль хоолой уншихыг хажуугаас нь сонгоно уу.", false, "#dmsg");
   });
 
   // Нэг текстийг нэг хоолойгоор нэг л удаа уншуулна: засаагүй мөр дахин зардал гаргахгүй.

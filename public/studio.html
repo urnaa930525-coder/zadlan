@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Студи | NextVoice</title>
-<meta name="description" content="Бүтээгдэхүүнээ бичээд рекламын зохиол, монгол хоолойтой MP3 аваарай.">
+<meta name="description" content="Текстээ монгол хоолойгоор уншуулж, видеондоо хадмал, дуу оруулаарай.">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -13,13 +13,13 @@
   <p>Студи</p>
   <span id="left" class="left" role="status" hidden></span>
   <button id="buyBtn" class="btn ghost small" type="button" hidden>Багц авах</button>
-  <button id="codeBtn" class="link" type="button">Хандах код</button>
+  <button id="codeBtn" class="link" type="button">Нэвтрэх код</button>
 </header>
 
 <nav class="tabs" aria-label="Үйлчилгээ">
-  <a href="#yaria">Текстээс яриа</a>
-  <a href="#text-bolgoh">Ярианаас текст</a>
-  <a href="#hadmal">Хадмал</a>
+  <a href="#yaria">Текст уншуулах</a>
+  <a href="#text-bolgoh">Яриаг текст болгох</a>
+  <a href="#hadmal">Хадмал оруулах</a>
   <a href="#duu-oruulah">Дуу оруулах</a>
 </nav>
 
@@ -33,28 +33,28 @@
         </div>
         <button class="link" id="normBtn" type="button">Тоо, товчлолыг үгээр болгох</button>
       </div>
-      <label class="ask" for="text">Уншуулах текстээ энд буулгаад «Уншуулах» дарна</label>
-      <textarea id="text" spellcheck="false" placeholder="Текстээ энд бичих эсвэл буулгах (Ctrl+V)"></textarea>
-      <p class="meta"><span id="count"></span><span id="modeHint" hidden>Мөр бүрийг 1: эсвэл 2: гэж эхлүүлнэ</span></p>
+      <label class="ask" for="text">Уншуулах текст</label>
+      <textarea id="text" spellcheck="false" placeholder="Текстээ энд бичнэ үү, эсвэл хуулж тавина уу"></textarea>
+      <p class="meta"><span id="count"></span><span id="modeHint" hidden>Мөр бүрийг 1: эсвэл 2: гэж эхлүүлнэ үү</span></p>
       <div class="go">
         <button class="btn main" id="speakBtn" type="button">Уншуулах</button>
-        <button class="btn ghost" id="pasteBtn" type="button">Текст буулгах</button>
+        <button class="btn ghost" id="pasteBtn" type="button">Хуулсан текстээ тавих</button>
         <button class="link" id="clearBtn" type="button" hidden>Арилгах</button>
       </div>
       <p id="msg" role="status" aria-live="polite"></p>
     </div>
     <section aria-labelledby="h-takes" id="takesWrap" hidden>
-      <h2 id="h-takes">Бэлэн болсон</h2>
-      <p class="hint">Хуудсаа хаавал арилна. Хэрэгтэйгээ татаж аваарай.</p>
+      <h2 id="h-takes">Бэлэн бичлэгүүд</h2>
+      <p class="hint">Хуудсаа хаахад бичлэгүүд арилна. Хэрэгтэйгээ татаж аваарай.</p>
       <ol id="takes"></ol>
     </section>
     <details class="brief">
-      <summary>Текст байхгүй юу? AI-аар зохиол бичүүлэх</summary>
+      <summary>Текст байхгүй юу? Хиймэл оюунаар бичүүлээрэй</summary>
     <form id="briefForm">
       <label>Бүтээгдэхүүн, үйлчилгээ
         <input name="product" maxlength="120" placeholder="Жишээ: булангийн буйдан" required>
       </label>
-      <label>Санал, давуу тал
+      <label>Хямдрал, давуу тал
         <textarea name="offer" rows="3" maxlength="300" placeholder="Жишээ: 20% хямдралтай, үнэгүй хүргэлттэй"></textarea>
       </label>
       <label>Утас, хаяг
@@ -66,7 +66,7 @@
         <label><input type="radio" name="seconds" value="20" checked><span>20 сек</span></label>
         <label><input type="radio" name="seconds" value="30"><span>30 сек</span></label>
       </fieldset>
-      <button class="btn ghost" id="writeBtn">Зохиол бичүүлэх</button>
+      <button class="btn ghost" id="writeBtn">Зарын текст бичүүлэх</button>
     </form>
     </details>
 
@@ -98,12 +98,12 @@
   <label class="drop" id="drop">
     <input type="file" id="file" accept="audio/*,video/*">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V8M14 18L24 8l10 10M7 30v10h34V30"/></svg>
-    <strong id="fileName">Видео эсвэл аудио файл</strong>
+    <strong id="fileName">Видео эсвэл дууны файл</strong>
     <b class="btn main" id="pick">Файл оруулах</b>
-    <span>эсвэл файлаа энд чирж тавина. MP4, MOV, MP3, M4A, WAV. 15 минут, 300 MB хүртэл.</span>
+    <span>Файлаа энд чирж тавьж ч болно. MP4, MOV, MP3, M4A, WAV. 15 минут, 300 MB хүртэл.</span>
   </label>
   <fieldset class="seg" id="engines">
-    <legend>Таних систем</legend>
+    <legend>Яриа таних систем</legend>
     <label><input type="radio" name="engine" value="eleven" checked><span>ElevenLabs</span></label>
     <label><input type="radio" name="engine" value="gemini"><span>Gemini</span></label>
   </fieldset>
@@ -125,7 +125,7 @@
         <label><input type="radio" name="cue" value="42"><span>Урт, YouTube</span></label>
       </fieldset>
       <ol id="cues"></ol>
-      <p class="hint">Үгийг нь шууд засна. Цаг дээр дарвал тэр хэсгээс тоглоно. Хоосон үлдээвэл файлд орохгүй.</p>
+      <p class="hint">Үгийг шууд засаж болно. Цаг дээр дарвал видео тэр хэсгээс тоглоно. Хоосон мөр видеонд орохгүй.</p>
       <div id="burnBox">
         <div class="looks">
           <fieldset class="seg">
@@ -143,12 +143,12 @@
           <fieldset class="seg">
             <legend>Байрлал</legend>
             <label><input type="radio" name="place" value="bottom" checked><span>Доор</span></label>
-            <label><input type="radio" name="place" value="middle"><span>Голд</span></label>
+            <label><input type="radio" name="place" value="middle"><span>Дунд</span></label>
             <label><input type="radio" name="place" value="top"><span>Дээр</span></label>
           </fieldset>
         </div>
         <div class="row">
-          <button class="btn main big" id="burnBtn" type="button">Видеон дээр наах</button>
+          <button class="btn main big" id="burnBtn" type="button">Хадмалыг видеонд оруулах</button>
           <button class="link" id="stopBtn" type="button" hidden>Болих</button>
         </div>
         <p id="burnMsg" role="status" aria-live="polite"></p>
@@ -157,7 +157,7 @@
           <button class="btn ghost" id="shareBtn" type="button" hidden>Утсанд хадгалах, хуваалцах</button>
         </div>
       </div>
-      <button class="link" id="srtBtn" type="button">SRT файл хэрэгтэй бол энд дарж татна</button>
+      <button class="link" id="srtBtn" type="button">SRT файлаар татах</button>
     </div>
   </section>
 </main>
@@ -165,14 +165,14 @@
 <main id="dubPage" class="filepage" hidden>
   <div>
     <h1>Дуу оруулах</h1>
-    <p class="hint">Видеоны яриаг таньж, сонгосон хэл рүү чинь орчуулаад, хүн бүрт өөр хоолойгоор дуу оруулна.</p>
+    <p class="hint">Видеоны яриаг таньж, сонгосон хэл рүү орчуулаад, шинэ хоолойгоор уншина.</p>
   </div>
   <label class="drop" id="dubDrop">
     <input type="file" id="dubFile" accept="video/*">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V8M14 18L24 8l10 10M7 30v10h34V30"/></svg>
     <strong id="dubName">Видео файл</strong>
     <b class="btn main" id="dubPick">Файл оруулах</b>
-    <span>MP4, MOV. 5 минут, 200 MB хүртэл. Өөрийн эсвэл зөвшөөрөлтэй видеогоо л оруулаарай.</span>
+    <span>MP4, MOV. 5 минут, 200 MB хүртэл. Зөвхөн өөрийн, эсвэл ашиглах зөвшөөрөлтэй видеогоо оруулна уу.</span>
   </label>
   <fieldset class="seg" id="dubTo">
     <legend>Аль хэл рүү орчуулах вэ?</legend>
@@ -181,7 +181,7 @@
     <label><input type="radio" name="dubto" value="zh"><span>Хятад</span></label>
     <label><input type="radio" name="dubto" value="ko"><span>Солонгос</span></label>
   </fieldset>
-  <button class="btn main big" id="dubListen" type="button" disabled>Сонсож, орчуулах</button>
+  <button class="btn main big" id="dubListen" type="button" disabled>Яриаг орчуулах</button>
   <p id="dmsg" role="status" aria-live="polite"></p>
   <section id="dubEdit" hidden>
     <div class="player"><video id="dubVideo" controls playsinline></video></div>
@@ -192,7 +192,7 @@
       <fieldset class="seg">
         <legend>Ярианы хурд</legend>
         <label><input type="radio" name="pace" value="1" checked><span>Байгалийн</span></label>
-        <label><input type="radio" name="pace" value="1.3"><span>Зурагт тааруулж хурдасгах</span></label>
+        <label><input type="radio" name="pace" value="1.3"><span>Видеоны уртад тааруулах</span></label>
       </fieldset>
       <fieldset class="seg" id="origSound">
         <legend>Эх видеоны дуу</legend>
@@ -200,9 +200,9 @@
         <label><input type="radio" name="orig" value="0"><span>Хаалттай</span></label>
       </fieldset>
       <fieldset class="seg" id="duckBox">
-        <legend>Ярианы үеийн эх дуу</legend>
-        <label><input type="radio" name="duck" value="0"><span>Хаах</span></label>
-        <label><input type="radio" name="duck" value="0.12" checked><span>Сул сонсогдоно</span></label>
+        <legend>Шинэ хоолой ярих үед эх дуу</legend>
+        <label><input type="radio" name="duck" value="0"><span>Сонсогдохгүй</span></label>
+        <label><input type="radio" name="duck" value="0.12" checked><span>Сул</span></label>
         <label><input type="radio" name="duck" value="0.3"><span>Дунд зэрэг</span></label>
       </fieldset>
       <div class="row"><button class="btn main big" id="dubMake" type="button">Дуу оруулах</button><button class="link" id="dubStop" type="button" hidden>Болих</button></div>
@@ -216,12 +216,12 @@
   </section>
 </main>
 
-<footer>Дуу хоолой, текстийг хиймэл оюун гаргадаг. Нийтлэхээсээ өмнө заавал шалгаарай.</footer>
+<footer>Хоолой, текстийг хиймэл оюунаар бүтээдэг. Нийтлэхээсээ өмнө заавал шалгана уу.</footer>
 
 <dialog id="codeDlg">
   <form method="dialog" id="codeForm">
-    <h2>Хандах код</h2>
-    <p>Кодгүй бол өдөрт 3 зар үнэгүй уншуулна. Кодтой бол хязгааргүй.</p>
+    <h2>Нэвтрэх код</h2>
+    <p>Кодгүйгээр өдөрт 3 удаа үнэгүй уншуулна. Код оруулбал энэ хязгаар үйлчлэхгүй.</p>
     <label>Код <input id="codeInput" type="password" autocomplete="off"></label>
     <div class="row">
       <button class="btn main" value="ok">Хадгалах</button>
@@ -250,7 +250,7 @@
     <h2>Төлбөр орлоо</h2>
     <p id="doneMsg"></p>
     <p class="code" id="doneCode"></p>
-    <p class="hint">Энэ кодоо хадгалаарай. Өөр утас, компьютер дээр "Хандах код" хэсэгт оруулбал эрх чинь гарна. Кодоо алдвал сэргээх боломжгүй.</p>
+    <p class="hint">Энэ кодоо хадгалаарай. Өөр утас, компьютер дээр «Нэвтрэх код» хэсэгт оруулбал үлдсэн эрх тань гарч ирнэ. Кодоо алдвал сэргээх боломжгүй.</p>
     <div class="row"><button id="copyCode" class="btn main" type="button">Код хуулах</button><button class="link" type="button" data-close>Үргэлжлүүлэх</button></div>
   </div>
 </dialog>

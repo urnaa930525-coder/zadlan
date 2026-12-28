@@ -3,89 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NextVoice: рекламын монгол хоолой</title>
-<meta name="description" content="Бүтээгдэхүүнээ бичээд рекламын зохиол, монгол хоолойтой MP3 аваарай.">
+<title>NextVoice: монгол хоолой, хадмал, дуу оруулга</title>
+<meta name="description" content="Текстээ монгол хоолойгоор уншуулж, видеондоо хадмал, дуу оруулаарай.">
 <link rel="stylesheet" href="/home.css">
 </head>
 <body>
 <header class="hero">
   <nav>
     <a class="brand" href="/">NextVoice</a>
+    <a href="#uilchilgee">Үйлчилгээ</a>
     <a href="#jishee">Жишээ</a>
-    <a href="#alham">Яаж хийх</a>
-    <a href="#hooloi">Хоолой</a>
-    <a class="pill" href="/studio.html">Студи нээх</a>
+    <a href="#hooloi">Хоолойнууд</a>
+    <a class="btn" href="/studio.html">Студи нээх</a>
   </nav>
   <div class="lead">
-    <p class="over">Рекламын монгол хоолой</p>
-    <h1>Зар чинь<br>дуугарна</h1>
-    <p>Бүтээгдэхүүнээ бич. Амьд мэт хоолойтой зар болгоод өгнө.</p>
-    <p class="cta"><a class="btn" href="/studio.html">Зар хийх</a><a class="btn line" href="#jishee">Жишээ үзэх</a></p>
+    <h1>Зар, видеондоо монгол хоолой оруулаарай</h1>
+    <p>Текстээ уншуулна. Видеогоо орчуулж, хадмал, дуу оруулна. Бүгд нэг дор.</p>
+    <div class="cta"><a class="btn" href="/studio.html">Үнэгүй туршиж үзэх</a><a class="btn line" href="#jishee">Жишээ үзэх</a></div>
   </div>
   <canvas id="wave" aria-hidden="true"></canvas>
 </header>
 
 <main>
   <section id="uilchilgee">
-    <h2>Дөрвөн үйлчилгээ</h2>
+    <h2>Үйлчилгээ</h2>
     <ul class="jobs">
-      <li><a href="/studio.html#yaria"><h3>Текстээс яриа</h3><p>Бичсэн зарыг чинь монгол хоолойгоор уншиж, MP3 болгоно.</p></a></li>
-      <li><a href="/studio.html#text-bolgoh"><h3>Ярианаас текст</h3><p>Бичлэг, ярилцлагыг чинь сонсоод текст болгоно.</p></a></li>
-      <li><a href="/studio.html#hadmal"><h3>Хадмал</h3><p>Видеон дээр чинь монгол хадмалыг цагтай нь шууд наана.</p></a></li>
-      <li><a href="/studio.html#duu-oruulah"><h3>Дуу оруулах</h3><p>Гадаад видеог монголоор, монгол видеог англи, хятад, солонгосоор ярьдаг болгоно. Туршилтад байна.</p></a></li>
+      <li><a href="/studio.html#yaria"><h3>Текст уншуулах</h3><p>Бичсэн текстийг монгол хоолойгоор уншиж, MP3 файл болгоно.</p></a></li>
+      <li><a href="/studio.html#text-bolgoh"><h3>Яриаг текст болгох</h3><p>Ярилцлага, хичээл, дуут бичлэгийг бичмэл текст болгоно.</p></a></li>
+      <li><a href="/studio.html#hadmal"><h3>Хадмал оруулах</h3><p>Видеоны яриаг таньж, монгол хадмалыг дүрсэн дээр нь бичнэ.</p></a></li>
+      <li><a href="/studio.html#duu-oruulah"><h3>Дуу оруулах</h3><p>Гадаад видеог монголоор, монгол видеог англи, хятад, солонгосоор ярьдаг болгоно. Туршилтын хувилбар.</p></a></li>
     </ul>
   </section>
 
   <section id="jishee">
-    <h2>Нэг студи, өөр өөр зар</h2>
+    <h2>Жишээ зарууд</h2>
+    <p class="sub">Аль нэгийг нь сонгоод, хоолойгоо өөрөө тааруулж сонсоорой.</p>
     <ul class="ads">
       <li data-file="buidan" data-mode="single">
         <h3>Тавилгын дэлгүүр</h3>
-        <p>Шинэ жил дөхлөө! Бүх буйдан хорин хувь хямдарлаа. Өнөөдөр ирж суугаад үзээрэй.</p>
-        <button type="button">Студид нээх</button>
+        <p>Шинэ жил дөхөж байна! Бүх буйдан хорин хувийн хямдралтай. Өнөөдөр ирж суугаад үзээрэй.</p>
+        <button type="button">Уншуулж үзэх</button>
       </li>
       <li data-file="kafe" data-mode="dialogue">
         <h3>Кофе шоп, хоёр хүний яриа</h3>
         <p>1: Өглөө бүр яаж ийм сэргэлэн ирдэг юм бэ?
 2: Нууц шүү. Булангийн кофе шоп долоон цагт нээдэг.
 1: Тэгвэл маргааш хамт явъя!</p>
-        <button type="button">Студид нээх</button>
+        <button type="button">Уншуулж үзэх</button>
       </li>
       <li data-file="surgalt" data-mode="single">
         <h3>Онлайн сургалт</h3>
-        <p>Ажлаа тараад ч сурч болно. Орой бүр нэг цаг, гэрээсээ. Бүртгэл нээлттэй байна.</p>
-        <button type="button">Студид нээх</button>
+        <p>Ажлаа тарсны дараа ч сурч болно. Өдөрт ердөө нэг цаг, гэрээсээ. Бүртгэл нээлттэй.</p>
+        <button type="button">Уншуулж үзэх</button>
       </li>
     </ul>
   </section>
 
   <section class="how" id="alham">
-    <h2>Гурван алхам</h2>
+    <h2>Хэрхэн ажилладаг вэ?</h2>
     <ol>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V31L32 9l7 7-22 22zM27 14l7 7M8 42h32"/></svg><h3>Бичнэ</h3><p>Юу зарах, ямар саналтай, хаана холбогдохоо оруулна. Бэлэн текстээ тавьж ч болно.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="5" width="12" height="23" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M16 43h16"/></svg><h3>Сонгоно</h3><p>Хоолой, өнгө аясаа сонгоод уншуулна. Таалагдахгүй бол өөр хоолойгоор дахин.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 21l10 10 10-10M7 34v8h34v-8"/></svg><h3>Татна</h3><p>MP3-аа аваад Reels, радио, дэлгүүрийнхээ чанга яригчид ашиглана.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V31L32 9l7 7-22 22zM27 14l7 7M8 42h32"/></svg><h3>Текст эсвэл файлаа оруулна</h3><p>Бэлэн текстээ тавина, эсвэл хиймэл оюунаар бичүүлнэ. Видео, дуут бичлэгээ ч оруулж болно.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="5" width="12" height="23" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M16 43h16"/></svg><h3>Хоолойгоо сонгоно</h3><p>Зургаан хоолойгоос сонгож, өнгө аясыг нь тохируулна. Таалагдахгүй бол өөр хоолойгоор дахин уншуулна.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 21l10 10 10-10M7 34v8h34v-8"/></svg><h3>Бэлэн файлаа татна</h3><p>MP3 эсвэл видеогоо татаж аваад Reels, радио, дэлгүүртээ ашиглана.</p></li>
     </ol>
   </section>
 
   <section id="hooloi">
     <h2>Зургаан хоолой</h2>
     <ul class="names">
-      <li><img src="/faces/e1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Туяа</h3><p>эмэгтэй, тайван, өгүүлэгч</p></li>
-      <li><img src="/faces/e2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Ариунаа</h3><p>эмэгтэй, итгэл төрүүлэм</p></li>
-      <li><img src="/faces/e3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Намуундэлгэр</h3><p>эмэгтэй, чөлөөтэй, залуу</p></li>
-      <li><img src="/faces/r1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Сокоо</h3><p>эрэгтэй, илэрхийлэлтэй</p></li>
-      <li><img src="/faces/r2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Билгүүн</h3><p>эрэгтэй, тайван</p></li>
-      <li><img src="/faces/r3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Цэрин Пэнпа</h3><p>эрэгтэй</p></li>
+      <li><img src="/faces/e1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Туяа</h3><p>Эмэгтэй, тайван</p></li>
+      <li><img src="/faces/e2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Ариунаа</h3><p>Эмэгтэй, итгэл төрүүлэм</p></li>
+      <li><img src="/faces/e3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Намуундэлгэр</h3><p>Эмэгтэй, чөлөөтэй, залуу</p></li>
+      <li><img src="/faces/r1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Сокоо</h3><p>Эрэгтэй, илэрхийлэлтэй</p></li>
+      <li><img src="/faces/r2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Билгүүн</h3><p>Эрэгтэй, тайван</p></li>
+      <li><img src="/faces/r3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Цэрин Пэнпа</h3><p>Эрэгтэй</p></li>
     </ul>
   </section>
 
   <section class="end">
-    <h2>Эхний зараа одоо сонс</h2>
-    <a class="btn" href="/studio.html">Зар хийх</a>
+    <h2>Эхний бичлэгээ үнэгүй хийж үзээрэй</h2>
+    <a class="btn" href="/studio.html">Студи нээх</a>
   </section>
 </main>
-<footer>Дуу хоолой болон хөрөг зургийг хиймэл оюун үүсгэсэн. Бодит хүмүүс биш. Нээлттэй туршилт: өдөрт 3 зар үнэгүй уншуулна.</footer>
+<footer>Хоолой, хөрөг зургийг хиймэл оюунаар бүтээсэн. Зурган дээрх хүмүүс бодит биш. Өдөрт 3 удаа үнэгүй уншуулна.</footer>
 <script src="/home.js"></script>
 </body>
 </html>

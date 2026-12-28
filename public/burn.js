@@ -126,10 +126,10 @@ $("#burnBtn").addEventListener("click", async () => {
   $("#stopBtn").hidden = false;
   show();
   try { lock = await navigator.wakeLock?.request("screen"); } catch { /* дэлгэц унтарч магадгүй */ }
-  await busy(btn, "Наагаад байна… 0%", async () => {
+  await busy(btn, "Хадмал оруулж байна… 0%", async () => {
     say("Дуустал хуудсаа нээлттэй байлгаарай.", false, "#burnMsg");
     try {
-      const blob = await burn(source, list, look(), (p) => { btn.textContent = `Наагаад байна… ${Math.floor(p * 100)}%`; });
+      const blob = await burn(source, list, look(), (p) => { btn.textContent = `Хадмал оруулж байна… ${Math.floor(p * 100)}%`; });
       if (stopped) return say("Зогсоолоо.", false, "#burnMsg");
       const name = `${source.name.replace(/\.[^.]+$/, "")}-hadmal.mp4`;
       resultFile = new File([blob], name, { type: "video/mp4" });

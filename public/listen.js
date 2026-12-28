@@ -1,8 +1,8 @@
 // Ярианаас текст болон хадмал. Нэг бичлэгийг нэг л удаа таниулна.
 const MAX_MIN = 15, MAX_FILE = 300e6;
 const PAGES = {
-  "#text-bolgoh": { title: "Ярианаас текст", lead: "Бичлэгээ оруулбал ярьсан үгийг нь текст болгож өгнө.", go: "Текст болгох" },
-  "#hadmal": { title: "Хадмал", lead: "Видеогоо оруулбал монгол хадмалыг цагтай нь тааруулж, видеон дээр чинь шууд наагаад MP4 болгож өгнө.", go: "Хадмал гаргах" },
+  "#text-bolgoh": { title: "Яриаг текст болгох", lead: "Бичлэгээ оруулна уу. Ярьсан үгийг бичмэл текст болгоно.", go: "Текст болгох" },
+  "#hadmal": { title: "Хадмал оруулах", lead: "Видеогоо оруулна уу. Яриаг таньж, монгол хадмалыг дүрсэн дээр нь бичнэ.", go: "Хадмал гаргах" },
 };
 let page = null, file = null, sound = null, heard = null, results = {}, engine = "eleven", cues = [], edited = false, working = false;
 
@@ -140,7 +140,7 @@ $("#listenBtn").addEventListener("click", async () => {
 
 // Нэг бичлэгийг хоёр системээр таниулж харьцуулна. Таниулсан үр дүн хадгалагдана.
 document.querySelectorAll('[name="engine"]').forEach((r) => r.addEventListener("change", () => {
-  if (edited && !confirm("Солбол таны засвар арилна. Үргэлжлүүлэх үү?")) {
+  if (edited && !confirm("Системээ солиход таны засвар арилна. Үргэлжлүүлэх үү?")) {
     document.querySelector(`[name="engine"][value="${engine}"]`).checked = true;
     return;
   }
@@ -192,7 +192,7 @@ function cut() {
 }
 let size = picked("cue");
 document.querySelectorAll('input[name="cue"]').forEach((r) => r.addEventListener("change", () => {
-  if (edited && !confirm("Дахин хуваавал таны засвар арилна. Үргэлжлүүлэх үү?")) {
+  if (edited && !confirm("Уртыг нь солиход таны засвар арилна. Үргэлжлүүлэх үү?")) {
     document.querySelector(`input[name="cue"][value="${size}"]`).checked = true;
     return;
   }
@@ -223,7 +223,7 @@ $("#srtBtn").addEventListener("click", () => {
 });
 $("#txtBtn").addEventListener("click", () => save($("#heard").value, "txt", "text/plain"));
 $("#copyBtn").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText($("#heard").value); say("Хуулагдлаа.", false, "#fmsg"); }
+  try { await navigator.clipboard.writeText($("#heard").value); say("Текстийг хууллаа.", false, "#fmsg"); }
   catch { $("#heard").select(); say("Текстийг сонголоо. Ctrl+C дарж хуулна уу.", false, "#fmsg"); }
 });
 
