@@ -26,7 +26,7 @@ function options(box, name, items, selected) {
     const input = Object.assign(document.createElement("input"), { type: "radio", name, value, checked: value === selected });
     const span = document.createElement("span");
     span.textContent = label;
-    if (face) span.prepend(Object.assign(document.createElement("img"), { src: `/faces/${face}.jpg`, alt: "", loading: "lazy" }));
+    if (face) span.prepend(Object.assign(document.createElement("img"), { src: `/blue/${face}.jpg`, alt: "", loading: "lazy" }));
     if (note) span.append(Object.assign(document.createElement("small"), { textContent: note }));
     el.append(input, span);
     box.append(el);
@@ -216,7 +216,7 @@ function addTake(buf, req) {
       let peak = 0;
       for (let j = Math.floor(i * step); j < (i + 1) * step; j += 16) peak = Math.max(peak, Math.abs(wav.pcm[j] || 0));
       const bh = Math.max(2, (peak / 32768) * h);
-      c.fillStyle = i / bars < at ? "#5c1226" : "#c9b6bc";
+      c.fillStyle = i / bars < at ? "#1626c9" : "#b3c0ee";
       c.fillRect(i * 5, (h - bh) / 2, 2, bh);
     }
   };

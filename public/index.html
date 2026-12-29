@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NextVoice: монгол хоолой, хадмал, дуу оруулга</title>
 <meta name="description" content="Текстээ монгол хоолойгоор уншуулж, видеондоо хадмал, дуу оруулаарай.">
+<meta name="theme-color" content="#0f1c9c">
 <link rel="stylesheet" href="/home.css">
 </head>
 <body>
@@ -17,22 +18,35 @@
     <a href="#une">Үнэ</a>
     <a class="btn" href="/studio.html">Студи нээх</a>
   </nav>
-  <div class="lead">
-    <h1>Зар, видеондоо монгол хоолой оруулаарай</h1>
-    <p>Текстээ уншуулна. Видеогоо орчуулж, хадмал, дуу оруулна. Бүгд нэг дор.</p>
-    <div class="cta"><a class="btn" href="/studio.html">Үнэгүй туршиж үзэх</a><a class="btn line" href="#jishee">Жишээ үзэх</a></div>
-  </div>
   <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="lead">
+    <h1>NextVoice</h1>
+    <p>Зар, видеондоо монгол хоолой оруулаарай</p>
+    <a class="btn" href="/studio.html">Үнэгүй туршиж үзэх</a>
+  </div>
 </header>
 
 <main>
+  <section class="about">
+    <div>
+      <h2>Монголоор ярьдаг студи</h2>
+      <p>Текстээ уншуулна. Видеогоо орчуулж, хадмал, дуу оруулна. Студи түрээслэх, программ суулгах шаардлагагүй, бүгд хөтөч дээрээ хийгдэнэ.</p>
+      <ul class="facts">
+        <li><b>6</b> монгол хоолой</li>
+        <li><b>4</b> үйлчилгээ нэг дор</li>
+        <li><b>4</b> хэл рүү дуу оруулна</li>
+      </ul>
+    </div>
+    <img src="/blue/hoolch.jpg" alt="" width="900" height="1246">
+  </section>
+
   <section id="uilchilgee">
     <h2>Үйлчилгээ</h2>
     <ul class="jobs">
-      <li><a href="/studio.html#yaria"><h3>Текст уншуулах</h3><p>Бичсэн текстийг монгол хоолойгоор уншиж, MP3 файл болгоно.</p></a></li>
-      <li><a href="/studio.html#text-bolgoh"><h3>Яриаг текст болгох</h3><p>Ярилцлага, хичээл, дуут бичлэгийг бичмэл текст болгоно.</p></a></li>
-      <li><a href="/studio.html#hadmal"><h3>Хадмал оруулах</h3><p>Видеоны яриаг таньж, монгол хадмалыг дүрсэн дээр нь бичнэ.</p></a></li>
-      <li><a href="/studio.html#duu-oruulah"><h3>Дуу оруулах</h3><p>Гадаад видеог монголоор, монгол видеог англи, хятад, солонгосоор ярьдаг болгоно. Туршилтын хувилбар.</p></a></li>
+      <li><a href="/studio.html#yaria"><span class="orb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8M16 13v22M24 6v36M32 13v22M40 20v8"/></svg></span><h3>Текст уншуулах</h3><p>Бичсэн текстийг монгол хоолойгоор уншиж, MP3 файл болгоно.</p></a></li>
+      <li><a href="/studio.html#text-bolgoh"><span class="orb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h17l8 8v28H12zM28 6v9h9M18 23h13M18 30h13M18 37h8"/></svg></span><h3>Яриаг текст болгох</h3><p>Ярилцлага, хичээл, дуут бичлэгийг бичмэл текст болгоно.</p></a></li>
+      <li><a href="/studio.html#hadmal"><span class="orb"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M12 31h11M28 31h8M12 25h5M22 25h14"/></svg></span><h3>Хадмал оруулах</h3><p>Видеоны яриаг таньж, монгол хадмалыг дүрсэн дээр нь бичнэ.</p></a></li>
+      <li><a href="/studio.html#duu-oruulah"><span class="orb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h24v17H18l-7 6v-6H6zM35 19h7v16h-4v6l-7-6H20v-3"/></svg></span><h3>Дуу оруулах</h3><p>Гадаад видеог монголоор, монгол видеог англи, хятад, солонгосоор ярьдаг болгоно. Туршилтын хувилбар.</p></a></li>
     </ul>
   </section>
 
@@ -41,11 +55,13 @@
     <p class="sub">Аль нэгийг нь сонгоод, хоолойгоо өөрөө тааруулж сонсоорой.</p>
     <ul class="ads">
       <li data-file="buidan" data-mode="single">
+        <img src="/blue/buidan.jpg" alt="" loading="lazy" width="720" height="964">
         <h3>Тавилгын дэлгүүр</h3>
         <p>Шинэ жил дөхөж байна! Бүх буйдан хорин хувийн хямдралтай. Өнөөдөр ирж суугаад үзээрэй.</p>
         <button type="button">Уншуулж үзэх</button>
       </li>
       <li data-file="kafe" data-mode="dialogue">
+        <img src="/blue/kafe.jpg" alt="" loading="lazy" width="720" height="964">
         <h3>Кофе шоп, хоёр хүний яриа</h3>
         <p>1: Өглөө бүр яаж ийм сэргэлэн ирдэг юм бэ?
 2: Нууц шүү. Булангийн кофе шоп долоон цагт нээдэг.
@@ -53,6 +69,7 @@
         <button type="button">Уншуулж үзэх</button>
       </li>
       <li data-file="surgalt" data-mode="single">
+        <img src="/blue/surgalt.jpg" alt="" loading="lazy" width="720" height="964">
         <h3>Онлайн сургалт</h3>
         <p>Ажлаа тарсны дараа ч сурч болно. Өдөрт ердөө нэг цаг, гэрээсээ. Бүртгэл нээлттэй.</p>
         <button type="button">Уншуулж үзэх</button>
@@ -72,12 +89,12 @@
   <section id="hooloi">
     <h2>Зургаан хоолой</h2>
     <ul class="names">
-      <li><img src="/faces/e1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Туяа</h3><p>Эмэгтэй, тайван</p></li>
-      <li><img src="/faces/e2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Ариунаа</h3><p>Эмэгтэй, итгэл төрүүлэм</p></li>
-      <li><img src="/faces/e3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Намуундэлгэр</h3><p>Эмэгтэй, чөлөөтэй, залуу</p></li>
-      <li><img src="/faces/r1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Сокоо</h3><p>Эрэгтэй, илэрхийлэлтэй</p></li>
-      <li><img src="/faces/r2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Билгүүн</h3><p>Эрэгтэй, тайван</p></li>
-      <li><img src="/faces/r3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Цэрин Пэнпа</h3><p>Эрэгтэй</p></li>
+      <li><img src="/blue/e1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Туяа</h3><p>Эмэгтэй, тайван</p></li>
+      <li><img src="/blue/e2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Ариунаа</h3><p>Эмэгтэй, итгэл төрүүлэм</p></li>
+      <li><img src="/blue/e3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Намуундэлгэр</h3><p>Эмэгтэй, чөлөөтэй, залуу</p></li>
+      <li><img src="/blue/r1.jpg" alt="" loading="lazy" width="480" height="480"><h3>Сокоо</h3><p>Эрэгтэй, илэрхийлэлтэй</p></li>
+      <li><img src="/blue/r2.jpg" alt="" loading="lazy" width="480" height="480"><h3>Билгүүн</h3><p>Эрэгтэй, тайван</p></li>
+      <li><img src="/blue/r3.jpg" alt="" loading="lazy" width="480" height="480"><h3>Цэрин Пэнпа</h3><p>Эрэгтэй</p></li>
     </ul>
   </section>
 
@@ -85,7 +102,7 @@
     <h2>Үнэ</h2>
     <p class="sub">Багцаа нэг удаа төлж авна. Сарын төлбөр байхгүй.</p>
     <ul class="packs">
-      <li><h3>Үнэгүй</h3><p class="price">0₮</p><p><b>Өдөр бүр</b><br>3 уншуулалт, 2 бичлэг</p><a class="btn line" href="/studio.html">Туршиж үзэх</a></li>
+      <li><h3>Үнэгүй</h3><p class="price">0₮</p><p><b>Өдөр бүр</b><br>3 уншуулалт, 2 бичлэг</p><a class="btn" href="/studio.html">Туршиж үзэх</a></li>
       <li><h3>Жижиг</h3><p class="price">9,900₮</p><p><b>10 эрх</b><br>Нэг эрх нь 990₮</p><a class="btn buy" data-pack="s">Удахгүй</a></li>
       <li><h3>Дунд</h3><p class="price">24,900₮</p><p><b>30 эрх</b><br>Нэг эрх нь 830₮</p><a class="btn buy" data-pack="m">Удахгүй</a></li>
       <li><h3>Том</h3><p class="price">69,900₮</p><p><b>100 эрх</b><br>Нэг эрх нь 699₮</p><a class="btn buy" data-pack="l">Удахгүй</a></li>
