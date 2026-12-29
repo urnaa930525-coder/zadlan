@@ -13,10 +13,20 @@ function speech(x) {
 }
 function ball(x, y, r, soft) {
   const g = soft ? ctx.createRadialGradient(x, y, 0, x, y, r * 1.7) : ctx.createRadialGradient(x - r * .3, y - r * .35, r * .05, x, y, r);
-  if (soft) { g.addColorStop(0, "#5fc0c6"); g.addColorStop(.35, "#5fc0c6aa"); g.addColorStop(1, "#5fc0c600"); }
-  else { g.addColorStop(0, "#ffffff"); g.addColorStop(.16, "#5fc0c6"); g.addColorStop(1, "#1d7f8c"); }
+  if (soft) { g.addColorStop(0, "#a9e6e6"); g.addColorStop(.35, "#a9e6e6aa"); g.addColorStop(1, "#a9e6e600"); }
+  else { g.addColorStop(0, "#ffffff"); g.addColorStop(.16, "#a9e6e6"); g.addColorStop(1, "#3a9da8"); }
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(x, y, soft ? r * 1.7 : r, 0, 7); ctx.fill();
+}
+// Доод талын торон гадаргуу: төв рүүгээ татагдсан юүлүүр, удаан эргэнэ
+function floor(w, h, s) {
+  const f = Math.max(w * .36, 330), top = h * .7, cx = w / 2;
+  const at = (R, t) => { const z = 3.1 + R * Math.sin(t); return z < .5 ? null : [cx + f * R * Math.cos(t) / z, top + f * (1 + 1.5 / (1 + (R / .55) ** 2)) / z - f * .12]; };
+  const run = (n, get) => { let pen = false; for (let i = 0; i <= n; i++) { const p = get(i); if (!p || p[1] > h + 80 || Math.abs(p[0] - cx) > w) { pen = false; continue; } pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; } };
+  ctx.beginPath();
+  for (let R = .05; R < 9; R *= 1.2) run(90, (i) => at(R, i / 90 * Math.PI * 2));
+  for (let k = 0; k < 60; k++) run(28, (i) => at(.05 * 1.2 ** i, k / 60 * Math.PI * 2 + s * .03));
+  ctx.strokeStyle = "rgba(255,255,255,.34)"; ctx.lineWidth = 1; ctx.stroke();
 }
 function draw(time) {
   const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
@@ -26,10 +36,11 @@ function draw(time) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
   energy += ((playing ? 1.8 : 1) - energy) * 0.05;
+  floor(w, h, time / 1000);
   const s = time / 1000, cx = w / 2, cy = h * .535, R = Math.min(w * (w < 700 ? .47 : .32), h * .385);
   // Гол тойрог: тойрсон дууны долгион
   const n = Math.round((R * 2 * Math.PI) / 9);
-  ctx.strokeStyle = "#0e3a47"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
   ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2, mirror = Math.min(i, n - i);
@@ -41,7 +52,7 @@ function draw(time) {
   // Гадагш тэлэх дууны тойргууд
   for (let k = 0; k < 3; k++) {
     const p = ((s * .09 + k / 3) % 1), r = R * (1.16 + p * .75);
-    ctx.strokeStyle = `rgba(14,58,71,${(1 - p) * Math.min(1, p * 8) * .5})`; ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(200,244,242,${(1 - p) * Math.min(1, p * 8) * .5})`; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
   }
   const scale = w < 700 ? .6 : 1;
