@@ -216,7 +216,7 @@ function addTake(buf, req) {
       let peak = 0;
       for (let j = Math.floor(i * step); j < (i + 1) * step; j += 16) peak = Math.max(peak, Math.abs(wav.pcm[j] || 0));
       const bh = Math.max(2, (peak / 32768) * h);
-      c.fillStyle = i / bars < at ? "#22d0ee" : "#46536f";
+      c.fillStyle = i / bars < at ? "#0e3a47" : "#93cdd1";
       c.fillRect(i * 5, (h - bh) / 2, 2, bh);
     }
   };
