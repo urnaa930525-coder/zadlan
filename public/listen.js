@@ -8,17 +8,15 @@ let page = null, file = null, sound = null, heard = null, results = {}, engine =
 
 function route() {
   page = PAGES[location.hash] || null;
-  const dub = location.hash === "#duu-oruulah", ava = location.hash === "#avatar";
-  $("#avatarPage").hidden = !ava;
-  if (ava) window.openAvatar?.(); else $("#avOut").pause();
+  const dub = location.hash === "#duu-oruulah";
   $("#dubPage").hidden = !dub;
   if (!dub) $("#dubPage").querySelectorAll("video").forEach((v) => v.pause());
-  $("#speakPage").hidden = Boolean(page) || dub || ava;
+  $("#speakPage").hidden = Boolean(page) || dub;
   $("#filePage").hidden = !page;
   for (const a of document.querySelectorAll(".tabs a")) {
-    if (a.hash === (page || dub || ava ? location.hash : "#yaria")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.hash === (page || dub ? location.hash : "#yaria")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  if (!page) { $("#video").pause(); if (dub || ava) playing?.pause(); else refresh(); return; }
+  if (!page) { $("#video").pause(); if (dub) playing?.pause(); else refresh(); return; }
   playing?.pause();
   $("#fileTitle").textContent = page.title;
   $("#fileLead").textContent = page.lead;

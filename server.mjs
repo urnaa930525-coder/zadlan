@@ -6,7 +6,6 @@ import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MAX_UPLOAD, access, decode, handle } from "./lib/core.mjs";
 import { PUBLIC_UPLOAD, take } from "./lib/quota.mjs";
-import { avatar } from "./lib/avatar.mjs";
 import { PACKS, accountOf, order, paymentsOn, settle, spendOne } from "./lib/pay.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
@@ -64,7 +63,6 @@ async function shop(req, res, url) {
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost"), path = url.pathname;
   if (/^\/api\/(packs|order|qpay\/callback)$/.test(path)) return shop(req, res, url);
-  if (/^\/api\/(face|avatar|avatar\/video)$/.test(path)) return avatar(req, res, url, env, !online);
   const api = path.match(/^\/api\/(speak|write|voices|transcribe|translate)$/);
   if (api) {
     const chunks = [];

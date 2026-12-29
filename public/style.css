@@ -196,33 +196,3 @@ h1 { margin: 0 0 6px; font: 700 clamp(26px, 2.8vw, 36px)/1.2 var(--display); let
 #dubLines select:disabled { border-color: transparent; background: none; padding-left: 0; appearance: none; opacity: 1; color: var(--soft); }
 #castAdd { margin-top: 10px; }
 @media (max-width: 860px) { footer { padding: 0 16px 32px; } }
-
-/* Аватар видео */
-.avatar { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: start; }
-.avside { position: sticky; top: 20px; }
-#avView { display: block; width: 100%; height: auto; border-radius: 18px; background: var(--board); }
-#avView.drag { cursor: grab; touch-action: none; } #avView.drag:active { cursor: grabbing; }
-.avside .hint { margin-top: 8px; }
-.avform { display: grid; gap: 36px; min-width: 0; }
-.avform section { display: grid; gap: 14px; }
-.avform h2 { font-size: 20px; }
-.avadd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .avadd .hint { flex: 1 1 240px; }
-.avup { position: relative; cursor: pointer; } .avup input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; }
-.avup:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
-.avok { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; } .avok input { width: 20px; height: 20px; flex: none; accent-color: var(--blue); }
-#avFaces span { font-size: 14px; padding-inline: 8px; } #avFaces img { width: calc(100% + 16px); margin-inline: -8px; }
-#avFaces { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
-.avdraw { display: grid; gap: 10px; justify-items: start; padding-bottom: 18px; } .avdraw label { font-weight: 500; font-size: 15px; }
-#avText, #avPrompt { width: 100%; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 4px; background: var(--card); resize: vertical; font-size: 17px; }
-.avvoice { display: grid; gap: 6px; font-weight: 500; font-size: 15px; max-width: 380px; }
-.avvoice select { font: inherit; font-size: 16px; padding: 11px 10px; border: 1px solid var(--edge); border-radius: 4px; background: var(--card); color: var(--ink); width: 100%; }
-#avMsg:empty { display: none; } #avMsg.bad { color: var(--bad); font-weight: 600; }
-.avres { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding: 14px 18px; }
-#avOut { width: min(100%, 320px); aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
-#avDone a { text-decoration: none; } #avDone { scroll-margin: 16px; }
-.avatar [hidden] { display: none !important; }
-@media (max-width: 860px) {
-  .avatar { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .avside { position: static; justify-self: center; width: min(58vw, 230px); }
-  .tabs a:last-child { grid-column: 1 / -1; }
-}

@@ -98,7 +98,6 @@ async function burn(source, list, style, progress) {
           const t = sample.timestamp;
           sample.draw(c, 0, 0, width, height);
           drawCaption(c, width, height, list.find((q) => t >= q.start && t < q.end)?.text.trim() || "", style);
-          style.mark?.(c, width, height);
           return canvas;
         },
       },
