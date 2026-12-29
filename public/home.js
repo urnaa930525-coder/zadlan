@@ -1,22 +1,13 @@
-// Нүүрний дэвсгэр: ярианы хэмнэлээр амьсгалах дууны тойргууд, эргэн тойронд нь хөвөх бөмбөлөг.
+// Нүүрний дэвсгэр: ярианы хэмнэлээр амьсгалах дууны тойргууд.
 // Жишээ тоглож байвал тойрог илүү хүчтэй доргино.
 const canvas = document.getElementById("wave");
 const ctx = canvas.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let energy = 1, playing = null, visible = true, raf = 0;
-// [хэвтээ, босоо, хэмжээ, хурд, бүдэг эсэх]
-const BALLS = [[.09, .3, 24, .7], [.2, .62, 15, 1], [.05, .82, 19, .6], [.3, .2, 13, 1.2, 1], [.34, .88, 26, .5], [.66, .16, 18, .9], [.8, .34, 30, .55], [.93, .58, 14, 1.1], [.74, .8, 21, .8], [.9, .88, 12, 1.3, 1], [.53, .93, 10, 1.4, 1], [.14, .1, 10, 1.2, 1]];
 
 function speech(x) {
   const word = Math.max(0, Math.sin(x * 0.9) * 0.6 + Math.sin(x * 0.37 + 1) * 0.55 + 0.12);
   return word * (0.45 + 0.55 * Math.abs(Math.sin(x * 5.3) * Math.cos(x * 3.1)));
-}
-function ball(x, y, r, soft) {
-  const g = soft ? ctx.createRadialGradient(x, y, 0, x, y, r * 1.7) : ctx.createRadialGradient(x - r * .3, y - r * .35, r * .05, x, y, r);
-  if (soft) { g.addColorStop(0, "#c9cdd5"); g.addColorStop(.35, "#c9cdd5aa"); g.addColorStop(1, "#c9cdd500"); }
-  else { g.addColorStop(0, "#ffffff"); g.addColorStop(.16, "#c9cdd5"); g.addColorStop(1, "#8b909c"); }
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.arc(x, y, soft ? r * 1.7 : r, 0, 7); ctx.fill();
 }
 function draw(time) {
   const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
@@ -29,7 +20,7 @@ function draw(time) {
   const s = time / 1000, cx = w / 2, cy = h * .535, R = Math.min(w * (w < 700 ? .47 : .32), h * .385);
   // Гол тойрог: тойрсон дууны долгион
   const n = Math.round((R * 2 * Math.PI) / 9);
-  ctx.strokeStyle = "#15171c"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+  ctx.strokeStyle = "#22d0ee"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
   ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2, mirror = Math.min(i, n - i);
@@ -41,11 +32,9 @@ function draw(time) {
   // Гадагш тэлэх дууны тойргууд
   for (let k = 0; k < 3; k++) {
     const p = ((s * .09 + k / 3) % 1), r = R * (1.16 + p * .75);
-    ctx.strokeStyle = `rgba(21,23,28,${(1 - p) * Math.min(1, p * 8) * .5})`; ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(126,170,255,${(1 - p) * Math.min(1, p * 8) * .38})`; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
   }
-  const scale = w < 700 ? .6 : 1;
-  for (const [x, y, r, v, soft] of BALLS) ball(x * w + Math.sin(s * v * .5 + x * 20) * 16, y * h + Math.cos(s * v * .42 + y * 20) * 20, r * scale, soft);
 }
 function loop(t) { raf = 0; draw(t); if (visible && !still) raf = requestAnimationFrame(loop); }
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(canvas);
