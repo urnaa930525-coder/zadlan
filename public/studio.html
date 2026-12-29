@@ -21,6 +21,7 @@
   <a href="#text-bolgoh">Яриаг текст болгох</a>
   <a href="#hadmal">Хадмал оруулах</a>
   <a href="#duu-oruulah">Дуу оруулах</a>
+  <a href="#avatar">Аватар видео</a>
 </nav>
 
 <main id="speakPage">
@@ -216,6 +217,69 @@
   </section>
 </main>
 
+<main id="avatarPage" class="filepage" hidden>
+  <div>
+    <h1>Аватар видео</h1>
+    <p class="hint">Дүрээ сонгоод хэлэх үгийг нь бичээрэй. Reels, Story-д бэлэн босоо видео болно.</p>
+  </div>
+  <div class="avatar">
+    <div class="avside">
+      <canvas id="avView" width="720" height="1280" role="img" aria-label="Сонгосон аватар"></canvas>
+      <p class="hint" id="avDragHint" hidden>Зургийг чирж байрлуулж болно.</p>
+    </div>
+    <div class="avform">
+      <section>
+        <h2>1. Дүрээ сонгох</h2>
+        <div class="avadd">
+          <label class="btn ghost avup"><input type="file" id="avFile" accept="image/*">Өөрийн зураг оруулах</label>
+          <p class="hint">Нүүр нь урагшаа харсан, тод, ам нь халхлагдаагүй зураг хамгийн сайн болно.</p>
+        </div>
+        <label class="avok" id="avOwn" hidden><input type="checkbox" id="avAgree"> Энэ миний зураг, эсвэл зурган дээрх насанд хүрсэн хүнээс ашиглах зөвшөөрөл авсан.</label>
+        <div class="voices" id="avFaces" role="radiogroup" aria-label="Дүр"></div>
+        <details class="brief" id="avDrawBox" hidden>
+          <summary>Шинэ дүр зуруулах</summary>
+          <div class="avdraw">
+            <label for="avPrompt">Ямар хүн, ямар хувцастай, хаана байгааг бичнэ үү</label>
+            <textarea id="avPrompt" rows="3" maxlength="400" placeholder="Жишээ: 30 орчим насны монгол эмэгтэй, цагаан костюмтай, гэрэлтэй оффист"></textarea>
+            <button class="btn ghost" id="avDraw" type="button">Дүр зуруулах</button>
+          </div>
+        </details>
+      </section>
+      <section>
+        <h2>2. Хэлэх үг, хоолой</h2>
+        <label class="sr" for="avText">Аватарын хэлэх текст</label>
+        <textarea id="avText" rows="5" placeholder="Жишээ: Сайн байна уу? Манай дэлгүүрт шинэ бараа ирлээ."></textarea>
+        <p class="meta"><span id="avCount"></span></p>
+        <label class="avvoice">Хоолой <select id="avVoice"></select></label>
+      </section>
+      <section>
+        <h2>3. Видео</h2>
+        <div class="looks">
+          <fieldset class="seg">
+            <legend>Хөдөлгөөн</legend>
+            <label><input type="radio" name="avmove" value="talk" checked><span>Ярьдаг аватар</span></label>
+            <label><input type="radio" name="avmove" value="simple"><span>Энгийн, үнэгүй</span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Хадмал</legend>
+            <label><input type="radio" name="avcap" value="1" checked><span>Хадмалтай</span></label>
+            <label><input type="radio" name="avcap" value="0"><span>Хадмалгүй</span></label>
+          </fieldset>
+        </div>
+        <p class="hint" id="avCost"></p>
+        <div class="row"><button class="btn main big" id="avMake" type="button">Видео хийх</button><button class="link" id="avStop" type="button" hidden>Болих</button></div>
+        <p id="avMsg" role="status" aria-live="polite"></p>
+        <div id="avResume" class="brief avres" hidden><p>Өмнө эхлүүлсэн видео хийгдэж байсан.</p><button class="btn ghost" id="avResumeBtn" type="button">Үргэлжлүүлэх</button></div>
+      </section>
+      <section id="avDone" hidden>
+        <h2>Бэлэн видео</h2>
+        <video id="avOut" controls playsinline></video>
+        <div class="row"><a class="btn main" id="avLink">Видео татах</a><button class="btn ghost" id="avShare" type="button" hidden>Хуваалцах</button></div>
+      </section>
+    </div>
+  </div>
+</main>
+
 <footer>Хоолой, текстийг хиймэл оюунаар бүтээдэг. Нийтлэхээсээ өмнө заавал шалгана уу.</footer>
 
 <dialog id="codeDlg">
@@ -260,6 +324,7 @@
 <script src="/listen.js"></script>
 <script src="/burn.js"></script>
 <script src="/dub.js"></script>
+<script src="/avatar.js"></script>
 <script src="/buy.js"></script>
 </body>
 </html>
