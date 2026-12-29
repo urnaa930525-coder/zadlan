@@ -1,6 +1,6 @@
 @import "/fonts.css";
-/* Тод хөх дэвсгэр, оюу гэрэл. Гарчиг Montserrat, бусад нь Golos. */
-:root { --deep: #0b1583; --blue: #0f1c9c; --lit: #1d2fe0; --aqua: #1be4f4; --soft: #ccd6ff; --line: #4a68e8; --head: "Montserrat Variable", system-ui, sans-serif; --edge: max(clamp(20px, 5vw, 64px), (100vw - 1120px) / 2); --gap: clamp(76px, 10vw, 136px); }
+/* Гүн хөх дэвсгэр, зөөлөн оюу гэрэл. Гарчиг Montserrat, бусад нь Golos. */
+:root { --deep: #141c40; --blue: #1b2653; --lit: #31447f; --aqua: #93d3de; --soft: #c5cee6; --line: #4d5f99; --head: "Montserrat Variable", system-ui, sans-serif; --edge: max(clamp(20px, 5vw, 64px), (100vw - 1120px) / 2); --gap: clamp(76px, 10vw, 136px); }
 * { box-sizing: border-box; margin: 0; }
 html { color-scheme: dark; scroll-behavior: smooth; background: var(--blue); }
 body { background: var(--blue); color: #fff; font: 16px/1.65 "Golos Text Variable", system-ui, sans-serif; overflow-x: clip; }
@@ -36,8 +36,8 @@ main section { padding: var(--gap) var(--edge) 0; }
 
 .jobs { margin-top: 52px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
 .jobs a { display: grid; justify-items: center; text-align: center; text-decoration: none; }
-.orb { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; background: #e8eeff; box-shadow: 0 0 0 11px var(--blue), 0 0 0 13px #1a7fe0, 0 0 34px 14px #1a7fe07a; }
-.orb svg { width: 44px; height: 44px; fill: none; stroke: #1626c9; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.orb { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; background: #e9eef8; box-shadow: 0 0 0 11px var(--blue), 0 0 0 13px #5580ac, 0 0 34px 14px #5580ac7a; }
+.orb svg { width: 44px; height: 44px; fill: none; stroke: #2f4488; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .jobs a:hover .orb { background: var(--aqua); }
 .jobs h3 { margin-top: 36px; }
 .jobs p { margin-top: 10px; color: var(--soft); }
@@ -62,13 +62,13 @@ main section { padding: var(--gap) var(--edge) 0; }
 
 .names { margin-top: 52px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 26px; }
 .names li { position: relative; text-align: center; }
-.names li + li::before { content: ""; position: absolute; top: 72px; right: calc(100% - 6px); width: 38px; height: 2px; background: #1a7fe0; }
-.names img { display: block; width: 100%; max-width: 146px; height: auto; margin: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 9px solid var(--blue); box-shadow: 0 0 0 2px #1a9fe8, 0 0 28px 4px #1a7fe066; }
+.names li + li::before { content: ""; position: absolute; top: 72px; right: calc(100% - 6px); width: 38px; height: 2px; background: #5580ac; }
+.names img { display: block; width: 100%; max-width: 146px; height: auto; margin: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 9px solid var(--blue); box-shadow: 0 0 0 2px #74a9c4, 0 0 28px 4px #5580ac66; }
 .names h3 { font-size: 16px; letter-spacing: 0; margin-top: 20px; }
 .names p { color: var(--soft); font-size: 14px; line-height: 1.45; }
 
 .packs { margin-top: 52px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.packs li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; justify-items: start; padding: 28px 24px 30px; border: 2px solid var(--line); background: #1a2bc4; }
+.packs li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; justify-items: start; padding: 28px 24px 30px; border: 2px solid var(--line); background: #24316a; }
 .packs .price { font: 600 clamp(27px, 2.7vw, 36px)/1.15 var(--head); color: var(--aqua); }
 .packs li > p:not(.price) { color: var(--soft); }
 .packs li b { color: #fff; }

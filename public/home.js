@@ -13,8 +13,8 @@ function speech(x) {
 }
 function ball(x, y, r, soft) {
   const g = soft ? ctx.createRadialGradient(x, y, 0, x, y, r * 1.7) : ctx.createRadialGradient(x - r * .3, y - r * .35, r * .05, x, y, r);
-  if (soft) { g.addColorStop(0, "#1be4f4"); g.addColorStop(.35, "#1be4f4aa"); g.addColorStop(1, "#1be4f400"); }
-  else { g.addColorStop(0, "#f2fdff"); g.addColorStop(.16, "#55b9f0"); g.addColorStop(1, "#12c3dc"); }
+  if (soft) { g.addColorStop(0, "#93d3de"); g.addColorStop(.35, "#93d3deaa"); g.addColorStop(1, "#93d3de00"); }
+  else { g.addColorStop(0, "#f3fafb"); g.addColorStop(.16, "#a3cfdf"); g.addColorStop(1, "#6caec2"); }
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(x, y, soft ? r * 1.7 : r, 0, 7); ctx.fill();
 }
@@ -29,7 +29,7 @@ function draw(time) {
   const s = time / 1000, cx = w / 2, cy = h * .535, R = Math.min(w * (w < 700 ? .47 : .32), h * .385);
   // Гол тойрог: тойрсон дууны долгион
   const n = Math.round((R * 2 * Math.PI) / 9);
-  ctx.strokeStyle = "#1be4f4"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+  ctx.strokeStyle = "#93d3de"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
   ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2, mirror = Math.min(i, n - i);
@@ -41,7 +41,7 @@ function draw(time) {
   // Гадагш тэлэх дууны тойргууд
   for (let k = 0; k < 3; k++) {
     const p = ((s * .09 + k / 3) % 1), r = R * (1.16 + p * .75);
-    ctx.strokeStyle = `rgba(27,228,244,${(1 - p) * Math.min(1, p * 8) * .5})`; ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(147,211,222,${(1 - p) * Math.min(1, p * 8) * .5})`; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
   }
   const scale = w < 700 ? .6 : 1;
