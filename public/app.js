@@ -26,7 +26,7 @@ function options(box, name, items, selected) {
     const input = Object.assign(document.createElement("input"), { type: "radio", name, value, checked: value === selected });
     const span = document.createElement("span");
     span.textContent = label;
-    if (face) span.prepend(Object.assign(document.createElement("img"), { src: `/tone/${face}.jpg`, alt: "", loading: "lazy" }));
+    if (face) span.prepend(Object.assign(document.createElement("img"), { src: `/zurag/${face}.jpg`, alt: "", loading: "lazy" }));
     if (note) span.append(Object.assign(document.createElement("small"), { textContent: note }));
     el.append(input, span);
     box.append(el);
