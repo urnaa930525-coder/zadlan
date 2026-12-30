@@ -237,14 +237,32 @@ function addTake(buf, req) {
 }
 
 $("#codeBtn").addEventListener("click", () => $("#codeDlg").showModal());
-$("#codeDlg").addEventListener("close", () => {
-  if ($("#codeDlg").returnValue === "ok") {
-    store.set($("#codeInput").value.trim());
-    loadVoices();
-    window.loadPacks?.();
+function codeState() { $("#codeBtn").textContent = store.get() ? "Код оруулсан" : "Нэвтрэх код"; }
+codeState();
+$("#codeSee").addEventListener("change", (e) => { $("#codeInput").type = e.target.checked ? "text" : "password"; });
+$("#codeForm").addEventListener("submit", async (e) => {
+  if (e.submitter?.value === "cancel") return;
+  e.preventDefault();
+  const code = $("#codeInput").value.trim(), btn = $("#codeSave");
+  if (btn.disabled) return;
+  if (code) {
+    btn.disabled = true;
+    say("Шалгаж байна…", false, "#codeMsg");
+    let bad = "";
+    try {
+      const res = await fetch("/api/code", { method: "POST", headers: { "x-access-code": encodeURIComponent(code) } });
+      if (!res.ok) bad = (await res.json().catch(() => ({}))).error || `Алдаа гарлаа (${res.status}). Дахин оролдоно уу.`;
+    } catch { bad = "Сервертэй холбогдож чадсангүй. Интернэтээ шалгаад дахин оролдоно уу."; }
+    btn.disabled = false;
+    if (bad) { say(bad, true, "#codeMsg"); $("#codeInput").select(); return; }
   }
-  $("#codeInput").value = "";
+  store.set(code);
+  codeState();
+  $("#codeDlg").close("ok");
+  loadVoices();
+  window.loadPacks?.();
 });
+$("#codeDlg").addEventListener("close", () => { $("#codeInput").value = ""; $("#codeInput").type = "password"; $("#codeSee").checked = false; say("", false, "#codeMsg"); });
 
 // ElevenLabs-д нэмсэн хоолойнуудыг татаж харуулна.
 async function loadVoices() {

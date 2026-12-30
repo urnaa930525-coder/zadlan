@@ -60,8 +60,24 @@ async function shop(req, res, url) {
   }
 }
 
+// Оруулсан кодыг хадгалахаас өмнө шалгана.
+async function checkCode(req, res) {
+  req.resume();
+  if (req.method !== "POST") return send(res, 405, { error: "Хүсэлт буруу байна." });
+  const back = take("code", ipOf(req)), code = decode(req.headers["x-access-code"]);
+  if (typeof back === "string") return send(res, 429, { error: "Хэт олон удаа буруу оролдлоо. Маргааш дахин оролдоно уу." });
+  try {
+    if (access(code, env, !online) === "full") { back(); return send(res, 200, { ok: true }); }
+    if (paymentsOn(env) && await accountOf(code, env)) { back(); return send(res, 200, { ok: true }); }
+  } catch (e) {
+    if (e.status !== 401) { back(); return send(res, e.status || 500, { error: e.status ? e.message : "Серверт алдаа гарлаа. Дахин оролдоно уу." }); }
+  }
+  return send(res, 401, { error: "Код буруу байна. Том, жижиг үсэг, гарын хэлээ (кирилл, латин) шалгана уу." });
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost"), path = url.pathname;
+  if (path === "/api/code") return checkCode(req, res);
   if (/^\/api\/(packs|order|qpay\/callback)$/.test(path)) return shop(req, res, url);
   const api = path.match(/^\/api\/(speak|write|voices|transcribe|translate)$/);
   if (api) {

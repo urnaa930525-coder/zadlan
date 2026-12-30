@@ -50,7 +50,7 @@
         const d = await ask(`/api/order?no=${o.no}`);
         if (d.paid) {
           keep.set(null);
-          store.set(o.code);
+          store.set(o.code); codeState();
           window.showLeft(d.left);
           loadVoices();
           $("#doneMsg").textContent = `Танд ${d.left} эрх байна. Таны код:`;
